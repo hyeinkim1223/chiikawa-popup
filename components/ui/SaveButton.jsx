@@ -11,10 +11,10 @@ const LABEL = {
 
 // state: "off" | "on" | "pending" | "failed"
 export default function SaveButton({ state = "off", onClick }) {
-  // 빈칸 1: state 가 "pending" 이면 true, 아니면 false
+  // 저장 중이면 못 누르게 막는다
   const isPending = state === "pending";
 
-  // 빈칸 2: LABEL 에서 지금 state 에 맞는 글자 꺼내기 (아래 className 의 styles[state] 참고)
+  // 지금 state 에 맞는 글자를 꺼낸다 (LABEL["on"] → "저장 해제")
   const label = LABEL[state];
 
   return (

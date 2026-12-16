@@ -6,7 +6,7 @@ export default function Field({ label, help, error, ...inputProps }) {
   // label 과 input 을 잇는 고유 id
   const id = useId();
 
-  // 빈칸 1: error 가 있으면 error, 없으면 help
+  // 아래 안내 문구: 에러가 있으면 에러, 없으면 도움말
   const message = error ? error : help;
 
   return (
@@ -22,7 +22,7 @@ export default function Field({ label, help, error, ...inputProps }) {
         {...inputProps}
       />
       {message && (
-        // 빈칸 2: error 면 styles.error_text, 아니면 styles.help
+        // 에러면 빨간 글자, 아니면 회색 도움말
         <p id={`${id}-message`} className={error?styles.error_text : styles.help}>
           {message}
         </p>

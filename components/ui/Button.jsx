@@ -2,10 +2,10 @@
 import styles from "./Button.module.css";
 
 export default function Button({ children, pending = false, disabled = false, onClick }) {
-  // 빈칸 1: pending 이거나 disabled 면 true 가 되게
+  // 확인 중(pending)이거나 비활성(disabled)이면 못 누르게 막는다
   const isBlocked = pending || disabled;
 
-  // 빈칸 2: pending 이면 styles.pending, disabled 면 styles.disabled, 둘 다 아니면 styles.default
+  // 상태에 맞는 CSS 클래스 고르기. pending 을 먼저 봐서 둘 다 true 여도 '확인 중' 모양
   const look = pending? styles.pending : disabled ? styles.disabled : styles.default;
 
   return (
@@ -16,7 +16,7 @@ export default function Button({ children, pending = false, disabled = false, on
       aria-busy={pending}
       className={`${styles.button} ${look}`}
     >
-      {/* 빈칸 3: pending 이면 "확인 중", 아니면 children */}
+      {/* 확인 중이면 글자를 바꾸고, 아니면 받은 글자(children) 그대로 */}
       {pending?"확인 중": children}
     </button>
   );

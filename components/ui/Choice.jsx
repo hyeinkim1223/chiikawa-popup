@@ -2,10 +2,10 @@
 import styles from "./Choice.module.css";
 
 export default function Choice({ children, selected = false, disabled = false, onClick }) {
-  // 빈칸 1: disabled 면 styles.disabled, selected 면 styles.selected, 둘 다 아니면 styles.default
+  // 상태에 맞는 CSS 클래스 고르기. disabled 를 먼저 본다
   const look = disabled? styles.disabled : selected ? styles.selected : styles.default;
 
-  // 빈칸 2: selected 면 "선택 · " 뒤에 children 을 붙인 글자, 아니면 children
+  // 선택되면 앞에 "선택 · " 을 붙여 색 말고 글자로도 알 수 있게
   const label = selected? "선택 · " + children : children;
 
   return (
