@@ -1,0 +1,35 @@
+/* v3/StatusTag · 내 기록과 심사 상태 */
+.status_tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 132px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: var(--radius-tag);
+  font-size: var(--text-tag);
+  line-height: var(--text-tag--line-height);
+  font-weight: var(--text-tag--font-weight);
+}
+
+.draft {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.pending {
+  background: var(--color-bg-sky);
+  color: var(--color-status-upcoming);
+}
+
+.approved {
+  background: var(--color-bg-open);
+  color: var(--color-status-open);
+}
+
+/* 반려만 테두리가 있다 */
+.rejected {
+  border: 2px solid var(--color-status-error);
+  background: var(--color-bg-selected);
+  color: var(--color-status-error);
+}
