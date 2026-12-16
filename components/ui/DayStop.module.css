@@ -1,0 +1,59 @@
+/* v3/DayStop · 주간 날짜와 운영 지점 수 */
+.day_stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 128px;
+  height: 136px;
+  padding: 0 8px;
+  border-radius: var(--radius-panel);
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-standard);
+}
+/* outline 은 테두리와 달리 크기를 밀어내지 않아서, 안쪽(-3px)에 그린다 */
+.day_stop:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: -3px;
+}
+
+/* Available · Empty */
+.default {
+  background: var(--color-bg-canvas);
+}
+
+.selected {
+  border: 2px solid var(--color-line-outline);
+  background: var(--color-action-default);
+  color: var(--color-text-inverse);
+}
+
+.today {
+  background: var(--color-bg-note);
+}
+
+.day {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--color-line-outline);
+  border-radius: 999px;
+  background: var(--color-bg-selected);
+}
+/* 선택된 칸 안의 동그라미만 흰색 */
+.selected .dot {
+  background: var(--color-bg-surface);
+}
+
+.count {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
