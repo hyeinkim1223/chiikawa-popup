@@ -1,0 +1,37 @@
+/* v3/Choice · 필터와 입장 방식 */
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 164px;
+  height: 48px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+.choice:focus-visible {
+  outline: none;
+  border: 3px solid var(--color-focus-ring);
+}
+
+.default {
+  cursor: pointer;
+  border: 2px solid var(--color-line-control);
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
+}
+
+.selected {
+  cursor: pointer;
+  border: 2px solid var(--color-line-outline);
+  background: var(--color-bg-selected);
+  color: var(--color-action-hover);
+}
+
+.disabled {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}

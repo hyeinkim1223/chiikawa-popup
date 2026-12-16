@@ -1,0 +1,52 @@
+/* v3/Field · 검색과 편집 */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 260px;
+}
+
+.label {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  color: var(--color-text-main);
+}
+
+.control {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 2px solid var(--color-line-control);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+.control::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+/* 테두리가 3px 로 두꺼워진 만큼 안쪽 여백을 1px 줄여 글자가 움직이지 않게 */
+.control:focus {
+  outline: none;
+  border: 3px solid var(--color-focus-ring);
+  padding: 0 11px;
+}
+
+.control_error {
+  border-color: var(--color-status-error);
+}
+
+.help {
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  color: var(--color-text-secondary);
+}
+
+.error_text {
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  color: var(--color-status-error);
+}

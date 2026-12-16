@@ -1,0 +1,43 @@
+/* v3/NavItem · 목적지와 현재 위치 */
+.nav_item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 172px;
+  height: 48px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  text-decoration: none;
+}
+.nav_item:focus-visible {
+  outline: none;
+  border: 3px solid var(--color-focus-ring);
+}
+
+.default {
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
+}
+
+.current {
+  border: 2px solid var(--color-line-outline);
+  background: var(--color-bg-selected);
+  color: var(--color-action-hover);
+}
+
+/* 현재 위치 표시: 가운데 아래 48×4 막대 */
+.bar {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 48px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-action-default);
+  transform: translateX(-50%);
+}

@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* v3 Foundation · Color & type. 이름은 피그마 토큰 이름 그대로 (bg/canvas → --color-bg-canvas)
+   static: 클래스로 안 써도 변수를 항상 내보낸다 (CSS Module 에서 var(--…) 로 쓰려고) */
+@theme static {
+  /* 배경 */
+  --color-bg-canvas: #fffbf4;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f3ede9;
+  --color-bg-selected: #ffe0e5;
+  --color-bg-sky: #dbf2fc;
+  --color-bg-note: #fff1bf;
+  --color-bg-open: #ddf5ea;
+
+  /* 글자 */
+  --color-text-main: #422c30;
+  --color-text-secondary: #685058;
+  --color-text-inverse: #ffffff;
+
+  /* 선 */
+  --color-line-divider: #dfd1c8;
+  --color-line-control: #93777b;
+  --color-line-outline: #422c30;
+
+  /* 버튼 */
+  --color-action-default: #b12e56;
+  --color-action-hover: #922042;
+  --color-action-pressed: #731633;
+
+  /* 포커스 · 상태 */
+  --color-focus-ring: #205588;
+  --color-status-open: #176455;
+  --color-status-upcoming: #205588;
+  --color-status-error: #9c2631;
+  --color-status-ended: #685058;
+
+  /* 기타 */
+  --color-chart-value: #b12e56;
+  --color-shadow-color: #422c3024;
+  --color-overlay-scrim: #422c3066;
+
+  /* 글자 크기 · 줄 높이 · 굵기. Display·Heading 은 font-display 와 같이 쓴다 */
+  --text-display: 112px;
+  --text-display--line-height: 124px;
+  --text-display-small: 48px;
+  --text-display-small--line-height: 56px;
+  --text-heading: 32px;
+  --text-heading--line-height: 40px;
+  --text-title: 24px;
+  --text-title--line-height: 32px;
+  --text-title--font-weight: 700;
+  --text-lead: 20px;
+  --text-lead--line-height: 28px;
+  --text-lead--font-weight: 700;
+  --text-action: 16px;
+  --text-action--line-height: 24px;
+  --text-action--font-weight: 700;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-tag: 14px;
+  --text-tag--line-height: 20px;
+  --text-tag--font-weight: 700;
+  --text-meta: 14px;
+  --text-meta--line-height: 20px;
+
+  /* v3 Foundation · Layout & motion
+     간격(4px 단위)과 반응형 기준(md 768, lg 1024)은 Tailwind 기본값과 같아서 따로 적지 않는다 */
+  --container-page: 1248px;
+
+  /* 모서리 */
+  --radius-tag: 6px;
+  --radius-control: 12px;
+  --radius-panel: 24px;
+
+  /* 깊이 */
+  --shadow-key: 0 3px 0 0 #422c3024;
+  --shadow-sheet: 0 8px 24px 0 #422c3024;
+
+  /* 움직임 (시간은 duration-80 · 200 · 320 그대로 쓴다) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* 글꼴은 layout.jsx 에서 next/font 로 불러온 변수를 쓴다 */
+@theme static {
+  --font-display: var(--font-jua);
+  --font-sans: var(--font-noto-sans-kr);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+}
+
+/* 움직임 줄이기 설정이면 0ms. 0 대신 0.01ms 는 transitionend 이벤트가 계속 오게 하려고 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

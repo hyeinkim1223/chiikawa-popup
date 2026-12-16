@@ -1,0 +1,45 @@
+/* v3/Button · 주요 행동 */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 172px;
+  height: 48px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  transition: background-color 200ms var(--ease-standard), box-shadow 200ms var(--ease-standard);
+}
+.button:focus-visible {
+  outline: none;
+  border: 3px solid var(--color-focus-ring);
+}
+
+.default {
+  cursor: pointer;
+  border: 2px solid var(--color-line-outline);
+  background: var(--color-action-default);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-key);
+}
+.default:hover {
+  background: var(--color-action-hover);
+}
+.default:active {
+  background: var(--color-action-pressed);
+  box-shadow: none;
+  transition-duration: 80ms;
+}
+
+.disabled {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.pending {
+  background: var(--color-bg-selected);
+  color: var(--color-text-main);
+}
