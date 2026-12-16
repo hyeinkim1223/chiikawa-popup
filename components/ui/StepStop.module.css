@@ -1,0 +1,43 @@
+/* v3/StepStop · 등록 진행 단계 */
+.step_stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 232px;
+  height: 56px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.done {
+  background: var(--color-bg-open);
+  color: var(--color-status-open);
+}
+
+.current {
+  border: 2px solid var(--color-line-outline);
+  background: var(--color-action-default);
+  color: var(--color-text-inverse);
+}
+
+.next {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+/* 왼쪽 동그란 표식. 끝난 단계만 초록으로 채운다 */
+.marker {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-line-outline);
+  border-radius: 8px;
+  background: var(--color-bg-surface);
+}
+.done .marker {
+  background: var(--color-status-open);
+}
