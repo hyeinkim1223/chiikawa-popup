@@ -1,0 +1,45 @@
+/* v3/Evidence · 샘플 증빙 한 칸 */
+.evidence {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 268px;
+  height: 112px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+}
+
+/* 선은 border 대신 안쪽 그림자로 그려서, 선 없는 상태와 글자 위치가 같게 */
+.empty {
+  box-shadow: inset 0 0 0 2px var(--color-line-control);
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
+}
+
+.checking {
+  background: var(--color-bg-sky);
+  color: var(--color-status-upcoming);
+}
+
+.ready {
+  background: var(--color-bg-open);
+  color: var(--color-status-open);
+}
+
+.error {
+  box-shadow: inset 0 0 0 2px var(--color-status-error);
+  background: var(--color-bg-selected);
+  color: var(--color-status-error);
+}
+
+.label {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.message {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
