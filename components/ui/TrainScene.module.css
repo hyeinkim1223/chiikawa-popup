@@ -1,0 +1,41 @@
+/* v3/TrainScene · 열차와 세 승객. 가로세로비 42:17 */
+.train_scene {
+  position: relative;
+  aspect-ratio: 42 / 17;
+}
+
+/* Compact 는 Wide 를 0.4배 한 것. 승객 위치를 % 로 잡아서 너비만 바꾸면 된다 */
+.wide {
+  width: 840px;
+}
+
+.compact {
+  width: 336px;
+}
+
+.train {
+  width: 100%;
+  height: 100%;
+}
+
+/* 세 승객 모두 발끝이 열차 아래에서 35% 높이에 맞춰져 있다 */
+.passenger {
+  position: absolute;
+  bottom: 35%;
+  height: auto;
+}
+
+.hachiware {
+  left: 20.476%;
+  width: 11.905%;
+}
+
+.chiikawa {
+  left: 40.238%;
+  width: 11.905%;
+}
+
+.usagi {
+  left: 60.952%;
+  width: 10%;
+}
