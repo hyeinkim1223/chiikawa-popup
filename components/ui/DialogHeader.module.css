@@ -1,0 +1,42 @@
+/* v3/DialogHeader · 패널 제목과 닫기 */
+.dialog_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 522px;
+  height: 72px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+}
+
+/* Insight · Review · Filter 는 모양이 같다. 선은 안쪽 그림자로 */
+.default {
+  box-shadow: inset 0 0 0 1px var(--color-line-divider);
+  background: var(--color-bg-surface);
+}
+
+.conflict {
+  background: var(--color-bg-note);
+}
+
+.title {
+  color: var(--color-text-main);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+
+.close {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-control);
+  color: var(--color-action-default);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+}
