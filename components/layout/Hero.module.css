@@ -1,0 +1,87 @@
+/* P/Hero · M/Hero · 메인 맨 위 제목 그림. 그림들은 가운데를 기준으로 놓아서 화면이 넓어져도 가운데에 모인다 */
+.hero {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  background: var(--color-bg-sky);
+}
+
+/* 맨 아래 12px 설원 띠 */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: var(--color-bg-canvas);
+}
+
+.snow_line {
+  position: absolute;
+  top: -47px;
+  left: 50%;
+  width: 1440px;
+  max-width: none; /* 화면보다 넓은 그림이라 기본 max-width: 100% 를 푼다 */
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.title {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--color-text-main);
+  text-shadow: 0 5px 0 var(--color-bg-surface);
+}
+
+/* TrainScene 의 .wide 보다 강하게: 클래스 두 개 */
+.hero .train {
+  position: absolute;
+  top: 83.6px;
+  left: 50%;
+  width: 672px;
+  transform: translateX(-50%);
+}
+
+.clock {
+  position: absolute;
+  top: 185px;
+  left: calc(50% - 546px);
+  width: 129px;
+  height: auto;
+}
+
+/* 모바일: 전부 작아지고 역 시계는 뺀다 */
+@media (max-width: 767px) {
+  .hero {
+    height: 212px;
+  }
+
+  .snow_line {
+    top: -3px;
+    width: 712px;
+  }
+
+  .title {
+    top: 4px;
+    font-size: var(--text-display-small);
+    line-height: var(--text-display-small--line-height);
+    text-shadow: 0 3px 0 var(--color-bg-surface);
+  }
+
+  .hero .train {
+    top: 44.05px;
+    width: 378px;
+  }
+
+  .clock {
+    display: none;
+  }
+}
