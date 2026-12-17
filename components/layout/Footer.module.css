@@ -1,0 +1,67 @@
+/* P/Footer · M/Footer · 맨 아래 꼬리말 */
+.footer {
+  padding: 0 96px;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+/* 구분선은 여백 안쪽 너비만큼만 그어진다 */
+.inner {
+  display: flex;
+  align-items: flex-start;
+  height: 88px;
+  padding-top: 29px;
+  border-top: 1px solid var(--color-line-divider);
+}
+
+/* · 와 / 양옆 넓은 띄어쓰기 */
+.sep {
+  margin: 0 13px;
+}
+
+.copyright {
+  margin-left: auto;
+}
+
+.link {
+  margin: 0 18px 0 120px;
+  color: var(--color-action-default);
+  font-weight: var(--text-tag--font-weight);
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+}
+
+/* 모바일: 세 줄로 쌓고, 앞의 '팝업수첩 / 치이카와' 는 뺀다 */
+@media (max-width: 767px) {
+  .footer {
+    padding: 0 20px;
+  }
+
+  .inner {
+    flex-direction: column;
+    gap: 4px;
+    height: 102px;
+    padding-top: 13px;
+  }
+
+  .pc_only {
+    display: none;
+  }
+
+  .sep {
+    margin: 0 7px;
+  }
+
+  .copyright {
+    margin-left: 0;
+  }
+
+  .link {
+    margin: 0;
+  }
+}
