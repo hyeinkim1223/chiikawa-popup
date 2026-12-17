@@ -1,0 +1,82 @@
+/* P/Header · M/Header · 맨 위 머리말 */
+.header {
+  display: flex;
+  align-items: center;
+  height: 80px;
+  padding: 0 96px;
+  background: var(--color-bg-sky);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  color: var(--color-text-main);
+}
+
+.meta {
+  margin-left: 43px;
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  word-spacing: 6px;
+  color: var(--color-text-secondary);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+/* 머리말 안의 NavItem 은 배경·선 없이 글자만. 클래스 두 개로 NavItem 기본 모양을 덮는다 */
+.header .item {
+  border-color: transparent;
+  background: transparent;
+}
+
+.header .item:focus-visible {
+  border-color: var(--color-focus-ring);
+}
+
+.nav .item {
+  width: 106px;
+}
+
+.nav .item[aria-current="page"] {
+  width: 172px;
+}
+
+.account {
+  width: 128px;
+  margin-left: 94px;
+}
+
+/* 모바일: 메뉴는 아래 TabBar 로 가고, 제목이 작아진다 */
+@media (max-width: 767px) {
+  .header {
+    height: 64px;
+    padding: 0 20px;
+  }
+
+  .title {
+    font-family: var(--font-sans);
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    font-weight: var(--text-title--font-weight);
+  }
+
+  .meta {
+    margin-left: 18px;
+    word-spacing: normal;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .account {
+    width: 96px;
+    margin-left: auto;
+  }
+}

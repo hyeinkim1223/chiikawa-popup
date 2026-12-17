@@ -2,7 +2,8 @@
 import Link from "next/link";
 import styles from "./NavItem.module.css";
 
-export default function NavItem({ href, children, current = false }) {
+// className: 쓰는 곳에서 크기·배경을 바꿀 때 덧붙인다 (예: Header 메뉴)
+export default function NavItem({ href, children, current = false, className = "" }) {
   // 지금 있는 페이지면 current 모양, 아니면 default
   const look = current? styles.current : styles.default;
 
@@ -10,7 +11,7 @@ export default function NavItem({ href, children, current = false }) {
     <Link
       href={href}
       aria-current={current ? "page" : undefined}
-      className={`${styles.nav_item} ${look}`}
+      className={`${styles.nav_item} ${look} ${className}`}
     >
       {children}
       {/* 지금 있는 페이지일 때만 아래 막대를 보여 준다 */}
