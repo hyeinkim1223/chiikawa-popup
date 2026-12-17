@@ -3,15 +3,8 @@
 
 import { usePathname } from "next/navigation";
 import NavItem from "../ui/NavItem";
+import { MENU } from "./menu";
 import styles from "./Header.module.css";
-
-// 메뉴 목록. 주소는 기능 명세서 화면 주소
-const MENU = [
-  { href: "/", label: "일정" },
-  { href: "/me/saved", label: "저장" },
-  { href: "/me/records", label: "내 기록" },
-  { href: "/submit", label: "팝업 등록" },
-];
 
 export default function Header() {
   // 지금 주소 (예: "/me/saved")

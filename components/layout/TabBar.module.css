@@ -1,0 +1,43 @@
+/* M/TabBar · 모바일 아래 탭. PC 에서는 Header 메뉴가 있어서 숨긴다 */
+.tab_bar {
+  display: flex;
+  gap: 6px;
+  height: 76px;
+  padding: 3px 6px 0;
+  border-top: 2px solid var(--color-line-outline);
+  background: var(--color-bg-surface);
+}
+
+/* NavItem 을 탭 모양으로 덮는다: 클래스 두 개. 아이콘 위, 글자 아래 */
+.tab_bar .item {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 90px;
+  height: 66px;
+  padding: 8px 8px 0;
+  border-color: transparent;
+  font-size: var(--text-tag);
+  line-height: var(--text-tag--line-height);
+}
+
+.tab_bar .item:focus-visible {
+  border-color: var(--color-focus-ring);
+}
+
+/* 현재 탭은 NavItem 의 2px 선(투명)만큼 안쪽 여백을 줄여서 아이콘 높이를 맞춘다 */
+.tab_bar .item[aria-current="page"] {
+  padding-top: 6px;
+  color: var(--color-action-default);
+}
+
+/* 탭에는 현재 위치 밑줄이 없다 */
+.tab_bar .item > span[aria-hidden="true"] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .tab_bar {
+    display: none;
+  }
+}
