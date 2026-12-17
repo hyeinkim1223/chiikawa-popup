@@ -1,7 +1,8 @@
 // v3/Choice · 필터와 입장 방식. Default / Selected / Focus / Disabled
 import styles from "./Choice.module.css";
 
-export default function Choice({ children, selected = false, disabled = false, onClick }) {
+// className: 쓰는 곳에서 크기를 바꿀 때 덧붙인다 (예: Week 날짜 선택)
+export default function Choice({ children, selected = false, disabled = false, onClick, className = "" }) {
   // 상태에 맞는 CSS 클래스 고르기. disabled 를 먼저 본다
   const look = disabled? styles.disabled : selected ? styles.selected : styles.default;
 
@@ -14,7 +15,7 @@ export default function Choice({ children, selected = false, disabled = false, o
       onClick={onClick}
       disabled={disabled}
       aria-pressed={selected}
-      className={`${styles.choice} ${look}`}
+      className={`${styles.choice} ${look} ${className}`}
     >
       {label}
     </button>

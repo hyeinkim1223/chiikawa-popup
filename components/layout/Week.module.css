@@ -1,0 +1,159 @@
+/* P/Week · M/Week · 주간 날짜 줄. 자리는 grid 이름표(areas)로 잡고, 모바일에서는 이름표 배치만 바꾼다 */
+.week {
+  display: grid;
+  grid-template-areas:
+    ".    picker ."
+    "prev days   next";
+  grid-template-columns: 104px 1050px 104px;
+  grid-template-rows: 48px auto;
+  justify-content: center;
+  column-gap: 1px;
+  row-gap: 5px;
+  height: 180px;
+  padding-top: 1px;
+  background: var(--color-bg-canvas);
+}
+
+/* 이전 주 · 다음 주: 배경 없이 분홍 글자 */
+.move {
+  width: 104px;
+  height: 48px;
+  margin-top: 13px;
+  border-radius: var(--radius-control);
+  color: var(--color-action-default);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+}
+
+.move:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+}
+
+.prev {
+  grid-area: prev;
+}
+
+.next {
+  grid-area: next;
+}
+
+/* Choice 기본 164 너비를 덮는다: 클래스 두 개 */
+.week .picker {
+  grid-area: picker;
+  justify-self: center;
+  width: 282px;
+}
+
+.sep {
+  margin: 0 13px;
+}
+
+.mobile_only {
+  display: none;
+}
+
+.days {
+  grid-area: days;
+  position: relative;
+  display: flex;
+  gap: 28px;
+}
+
+/* 날짜들을 잇는 선로. 정차점(동그라미)이 이 선 위에 온다 */
+.days::before {
+  content: "";
+  position: absolute;
+  top: 64px;
+  left: 50px;
+  right: 50px;
+  height: 3px;
+  background: var(--color-line-control);
+}
+
+/* DayStop 기본 128×136 을 덮는다. 고르지 않은 날은 배경을 빼서 선로가 보이게 */
+.days .stop {
+  width: 126px;
+  height: 116px;
+}
+
+.days .stop:not([aria-pressed="true"]):not([aria-current]) {
+  background: transparent;
+}
+
+/* DayStop 안의 첫 글자칸("14 월") */
+.stop > span:first-child {
+  display: flex;
+  gap: 0.25em;
+}
+
+/* 모바일: 이전 주 · 날짜 선택 · 다음 주가 한 줄, 그 아래 날짜 7칸 */
+@media (max-width: 767px) {
+  .week {
+    grid-template-areas:
+      "prev picker next"
+      "days days   days";
+    grid-template-columns: 80px 194px 80px;
+    column-gap: 2px;
+    row-gap: 8px;
+    height: 178px;
+    padding-top: 2px;
+  }
+
+  .move {
+    width: 80px;
+    margin-top: 0;
+  }
+
+  .week .picker {
+    width: 194px;
+    font-size: var(--text-tag);
+    line-height: var(--text-tag--line-height);
+  }
+
+  .sep {
+    margin: 0 5px;
+  }
+
+  .pc_only {
+    display: none;
+  }
+
+  .mobile_only {
+    display: inline;
+  }
+
+  .days {
+    justify-self: center;
+    gap: 8px;
+  }
+
+  .days::before {
+    top: 62.5px;
+    left: 22px;
+    right: 22px;
+  }
+
+  .days .stop {
+    width: 44px;
+    height: 108px;
+    border-radius: var(--radius-control);
+  }
+
+  /* "월" 위, "14" 아래 두 줄로. 글자는 작은 굵은 글씨 */
+  .stop > span:first-child {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-tag);
+    line-height: var(--text-tag--line-height);
+    font-weight: var(--text-tag--font-weight);
+  }
+
+  .stop > span:last-child {
+    font-size: var(--text-tag);
+    line-height: var(--text-tag--line-height);
+  }
+}

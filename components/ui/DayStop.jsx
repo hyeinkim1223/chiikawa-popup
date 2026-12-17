@@ -2,7 +2,8 @@
 import styles from "./DayStop.module.css";
 
 // day: "14 월" 같은 날짜 글자, count: 그날 운영하는 지점 수
-export default function DayStop({ day, count = 0, selected = false, today = false, onClick }) {
+// className: 쓰는 곳에서 크기를 바꿀 때 덧붙인다 (예: Week)
+export default function DayStop({ day, count = 0, selected = false, today = false, onClick, className = "" }) {
   // 상태에 맞는 CSS 클래스 고르기. 오늘을 선택하면 둘 다 true 라서 selected 를 먼저 본다
   const look = selected ? styles.selected : today ? styles.today : styles.default;
 
@@ -15,7 +16,7 @@ export default function DayStop({ day, count = 0, selected = false, today = fals
       onClick={onClick}
       aria-pressed={selected}
       aria-current={today ? "date" : undefined}
-      className={`${styles.day_stop} ${look}`}
+      className={`${styles.day_stop} ${look} ${className}`}
     >
       <span className={styles.day}>{label}</span>
       <span className={styles.dot} aria-hidden="true" />
