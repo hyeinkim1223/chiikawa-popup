@@ -44,6 +44,12 @@
   border-bottom: 1px solid var(--color-line-divider);
 }
 
+/* 마지막 지점 아래에는 선이 없다 (ListingTail) */
+.item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
 /* BranchRow 기본(550×110, 흰 바탕+테두리)을 목록 안에서는 꽉 차고 바탕 없이 */
 .listing .row {
   width: 100%;

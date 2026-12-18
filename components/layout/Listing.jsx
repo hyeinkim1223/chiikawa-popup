@@ -5,8 +5,8 @@ import styles from "./Listing.module.css";
 // list 한 칸 모양: { id, state, name, area, hours, entry, insight }
 // isToday: 고른 날짜가 오늘이면 앞에 "오늘 ·" 을 붙인다
 export default function Listing({ isToday, list, title }) {
-  // 지점 수는 받지 않고 목록 길이로 센다
-  const count = list.length;
+  // 운영 중인 지점만 센다. 휴점·개장 전 줄은 목록에 보이지만 수에서 빠진다
+  const count = list.filter((item) => item.state === "open").length;
 
   // '오늘 ·' 글자 덩어리
   const todayMark = (
