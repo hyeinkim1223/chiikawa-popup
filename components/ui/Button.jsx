@@ -1,7 +1,8 @@
 // v3/Button · 주요 행동. Default / Hover / Pressed / Focus / Disabled / Pending
 import styles from "./Button.module.css";
 
-export default function Button({ children, pending = false, disabled = false, onClick }) {
+// className: 쓰는 곳에서 크기를 바꿀 때 덧붙인다 (예: Filters 조건 적용)
+export default function Button({ children, pending = false, disabled = false, onClick, className=""}) {
   // 확인 중(pending)이거나 비활성(disabled)이면 못 누르게 막는다
   const isBlocked = pending || disabled;
 
@@ -14,10 +15,10 @@ export default function Button({ children, pending = false, disabled = false, on
       onClick={onClick}
       disabled={isBlocked}
       aria-busy={pending}
-      className={`${styles.button} ${look}`}
+      className={`${styles.button} ${look} ${className}`}
     >
       {/* 확인 중이면 글자를 바꾸고, 아니면 받은 글자(children) 그대로 */}
-      {pending?"확인 중": children}
+      {pending? "확인 중": children}
     </button>
   );
 }

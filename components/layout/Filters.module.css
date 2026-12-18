@@ -1,0 +1,106 @@
+/* P/Filters · M/Filters · 검색과 조건. 모바일은 검색 + '필터' 버튼만, 나머지는 FilterPanel 로 간다 */
+.filters {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  height: 328px;
+  background: var(--color-bg-canvas);
+}
+
+/* Field 를 덮는다: 클래스 두 개 */
+.filters .search {
+  width: 300px;
+  gap: 12px;
+}
+
+.search label,
+.label {
+  font-size: var(--text-tag);
+  line-height: var(--text-tag--line-height);
+  font-weight: var(--text-tag--font-weight);
+  color: var(--color-text-secondary);
+}
+
+.search input {
+  padding: 0 8px 0 16px;
+}
+
+/* Field 는 포커스 때 선이 1px 두꺼워져서 여백을 1px 줄인다 */
+.search input:focus {
+  padding: 0 7px 0 15px;
+}
+
+.selects {
+  display: flex;
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.filters .region {
+  width: 142px;
+}
+
+.filters .entry {
+  width: 146px;
+}
+
+.filters .apply {
+  width: 300px;
+  margin-top: 20px;
+}
+
+/* 초기화: 배경 없이 분홍 글자 */
+.reset {
+  align-self: center;
+  width: 110px;
+  height: 48px;
+  margin-top: 10px;
+  border-radius: var(--radius-control);
+  color: var(--color-action-default);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+}
+
+.reset:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+}
+
+/* '필터' 버튼은 모바일에만 */
+.filters .open_filter {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .filters {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+    width: auto;
+    height: 94px;
+    padding: 4px 20px 14px;
+  }
+
+  .filters .search {
+    width: 252px;
+    gap: 8px;
+  }
+
+  .selects,
+  .filters .apply,
+  .reset {
+    display: none;
+  }
+
+  .filters .open_filter {
+    display: flex;
+    width: 90px;
+  }
+}

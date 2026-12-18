@@ -2,7 +2,8 @@
 import { useId } from "react";
 import styles from "./Field.module.css";
 
-export default function Field({ label, help, error, ...inputProps }) {
+// className: 쓰는 곳에서 크기를 바꿀 때 바깥 div 에 덧붙인다. ...inputProps 보다 앞에 받아야 input 으로 안 넘어간다
+export default function Field({ label, help, error, className = "", ...inputProps }) {
   // label 과 input 을 잇는 고유 id
   const id = useId();
 
@@ -10,7 +11,7 @@ export default function Field({ label, help, error, ...inputProps }) {
   const message = error ? error : help;
 
   return (
-    <div className={styles.field}>
+    <div className={`${styles.field} ${className}`}>
       <label htmlFor={id} className={styles.label}>
         {label}
       </label>
