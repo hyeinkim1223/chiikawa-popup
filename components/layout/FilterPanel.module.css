@@ -1,0 +1,67 @@
+/* P/FilterPanel · M/FilterPanel · 지역과 입장 방식 고르기 */
+.filter_panel {
+  width: 570px;
+  padding-bottom: 24px;
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-canvas);
+}
+
+/* DialogHeader 기본(522×72)을 패널 넓이에 맞게 */
+.filter_panel .header {
+  width: 100%;
+  height: 64px;
+}
+
+/* '지역' · '입장 방식' 제목 */
+.label {
+  margin: 24px 24px 0;
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+/* 고르기 버튼 줄 */
+.options {
+  display: flex;
+  gap: 8px;
+  margin: 12px 24px 0;
+}
+
+/* 두 번째 제목(입장 방식)은 위 버튼 줄과 조금 더 띄운다 */
+.options + .label {
+  margin-top: 26px;
+}
+
+.filter_panel .region {
+  width: 92px;
+}
+
+.filter_panel .entry {
+  width: 138px;
+}
+
+/* 초기화 + 조건 적용. 조건 적용이 남은 넓이를 다 쓴다 */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin: 42px 24px 0;
+}
+
+.filter_panel .reset {
+  width: 114px;
+}
+
+.filter_panel .apply {
+  flex: 1;
+  width: auto;
+}
+
+@media (max-width: 767px) {
+  .filter_panel {
+    width: 390px;
+  }
+
+  .filter_panel .entry {
+    width: 108px;
+  }
+}
