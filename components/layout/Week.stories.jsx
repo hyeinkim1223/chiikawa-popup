@@ -16,6 +16,7 @@ const meta = {
       { date: "2026-12-20", day: 20, weekday: "일", count: 2 },
     ],
     selected: "2026-12-15",
+    today: "2026-12-15",
     onSelect: fn(),
     onPrev: fn(),
     onNext: fn(),
@@ -26,3 +27,8 @@ export default meta;
 
 // 모바일 모양은 Storybook 위쪽 화면 크기 버튼에서 좁게 바꿔 본다
 export const Default = {};
+
+// 오늘(15일)이 아닌 날을 고르면 오늘 칸은 노랑, 고른 칸은 분홍 (피그마 Week16)
+export const Week16 = {
+  args: { selected: "2026-12-16" },
+};
