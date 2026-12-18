@@ -1,0 +1,6 @@
+/* Scrim · 패널 뒤 화면 전체를 어둡게 덮는 막 */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay-scrim);
+}
