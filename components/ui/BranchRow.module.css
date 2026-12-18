@@ -85,3 +85,11 @@
 .insight:focus-visible {
   outline: 3px solid var(--color-focus-ring);
 }
+
+/* 모바일 목록에서는 지점 이름을 한 단계 작게 */
+@media (max-width: 767px) {
+  .name {
+    font-size: var(--text-action);
+    line-height: var(--text-action--line-height);
+  }
+}
