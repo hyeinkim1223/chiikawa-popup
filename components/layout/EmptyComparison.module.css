@@ -1,0 +1,44 @@
+/* P/EmptyComparison · M/EmptyComparison · 방문 인사이트 기록이 하나도 없을 때. 전부 가운데 정렬 */
+.empty_comparison {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 1248px;
+  padding: 60px 0 28px;
+  background: var(--color-bg-canvas);
+  text-align: center;
+}
+
+.clock {
+  width: 155px;
+  height: auto;
+}
+
+.title {
+  margin-top: 38px;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+}
+
+.text {
+  margin-top: 24px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* NavItem 기본(172 너비, 선 없음)을 덮어 Choice 처럼 회색 테두리 상자로: 클래스 두 개 */
+.empty_comparison .back {
+  width: 186px;
+  margin-top: 50px;
+  border: 2px solid var(--color-line-control);
+}
+
+/* 모바일: 너비만 좁고 아래 여백이 더 길다 */
+@media (max-width: 767px) {
+  .empty_comparison {
+    width: 350px;
+    padding-bottom: 68px;
+  }
+}
