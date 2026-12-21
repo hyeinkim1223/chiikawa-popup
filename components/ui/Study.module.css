@@ -1,0 +1,29 @@
+/* Study · 이 화면에서 배우는 Next.js 단원 안내 노랑 카드 */
+.study {
+  width: 342px;
+  min-height: 182px;
+  padding: 18px 20px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-note);
+}
+
+.title {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.lessons {
+  margin-top: 16px;
+  color: var(--color-action-default);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+
+.text {
+  margin-top: 18px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
