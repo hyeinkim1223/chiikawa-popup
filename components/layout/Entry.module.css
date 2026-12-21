@@ -1,0 +1,29 @@
+/* P/Entry · M/Entry · 지점 상세 입장 방법 안내 노랑 상자 */
+.entry {
+  width: 492px;
+  min-height: 154px;
+  padding: 20px 24px;
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-note);
+}
+
+.title {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+
+/* 안내 글 속 줄바꿈(\n)을 그대로 보여 준다 */
+.guide {
+  margin-top: 17px;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  white-space: pre-line;
+}
+
+/* 모바일: 너비만 좁아진다 */
+@media (max-width: 767px) {
+  .entry {
+    width: 350px;
+  }
+}
