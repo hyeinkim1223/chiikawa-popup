@@ -1,0 +1,45 @@
+/* P/AsOf · M/AsOf · 방문 인사이트 집계 시각 안내 띠. PC 는 한 줄 두 칸, 모바일은 두 줄 */
+.as_of {
+  display: grid;
+  grid-template-columns: 570px 1fr;
+  width: 1248px;
+  padding: 24px 16px 26px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+.time {
+  font-weight: var(--text-action--font-weight);
+}
+
+/* "집계" 와 시각 사이 띄움 (빈칸 두 개 너비) */
+.label {
+  margin-right: 0.44em;
+}
+
+.mobile_only {
+  display: none;
+}
+
+/* 모바일: 위아래 두 줄, 글자 한 단계 작게, 안내 문구가 짧은 것으로 바뀐다 */
+@media (max-width: 767px) {
+  .as_of {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+    width: 350px;
+    padding: 12px 16px 18px;
+    font-size: var(--text-meta);
+    line-height: var(--text-meta--line-height);
+  }
+
+  .pc_only {
+    display: none;
+  }
+
+  .mobile_only {
+    display: block;
+  }
+}
