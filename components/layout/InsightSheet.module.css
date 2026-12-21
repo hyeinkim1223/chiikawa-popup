@@ -1,0 +1,69 @@
+/* P/InsightSheet · M/InsightSheet · 방문 인사이트 옆 시트. 머리 아래 350 칸을 가운데에 두고 지점 줄 + 내용 */
+.insight_sheet {
+  width: 542px;
+  min-height: 810px;
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-canvas);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* DialogHeader 기본(522×72)을 시트 넓이에 맞게 */
+.insight_sheet .header {
+  width: 100%;
+  height: 64px;
+}
+
+.body {
+  width: 350px;
+  margin: 0 auto;
+}
+
+/* 지점 이름 · 날짜 + 주소 복사. 아래 가는 선 */
+.branch {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--color-line-divider);
+}
+
+.name {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.date {
+  margin-top: 6px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.copy {
+  width: 106px;
+  height: 48px;
+  margin: 1px 3px 0 0;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  color: var(--color-action-default);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+}
+
+.copy:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+}
+
+/* 모바일: 시트가 화면 너비, 복사 버튼은 칸 오른쪽 끝을 2px 넘는다 */
+@media (max-width: 767px) {
+  .insight_sheet {
+    width: 390px;
+  }
+
+  .copy {
+    margin-right: -2px;
+  }
+}
