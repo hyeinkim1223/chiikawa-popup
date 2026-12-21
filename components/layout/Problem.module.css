@@ -1,0 +1,29 @@
+/* Problem · 페이지를 못 찾았거나 문제가 났을 때 가운데 안내 */
+.problem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 350px;
+  padding-bottom: 36px;
+  background: var(--color-bg-canvas);
+  text-align: center;
+}
+
+.clock {
+  width: 174px;
+  height: auto;
+}
+
+.title {
+  margin-top: 25px;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+}
+
+.text {
+  margin-top: 20px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
