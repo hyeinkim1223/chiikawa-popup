@@ -1,0 +1,88 @@
+/* P/Poster · M/Poster · 지점 상세 공지와 포스터. 하늘색 판 + 그림 출처 + 공지 원문 링크 */
+.poster {
+  width: 680px;
+  padding-bottom: 17px;
+  background: var(--color-bg-canvas);
+}
+
+.title {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: var(--text-title--font-weight);
+}
+
+.figure {
+  margin-top: 18px;
+}
+
+/* 포스터 판: 지점 이름 아래 열차 그림을 가운데에 */
+.board {
+  height: 221px;
+  padding-top: 15px;
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-sky);
+  text-align: center;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--text-display-small);
+  line-height: var(--text-display-small--line-height);
+}
+
+/* TrainScene Compact 336 너비를 덮는다: 클래스 두 개 */
+.poster .train {
+  width: 366px;
+  margin: -5px auto 0;
+}
+
+.credit {
+  margin-top: 16px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+/* 가운데 점 양옆 띄움: 글자 크기 따라 같이 커지게 em 으로 (빈칸 두 개 너비) */
+.sep {
+  margin: 0 0.44em;
+}
+
+/* NavItem 기본(흰 배경 172 너비)을 덮는다: 클래스 두 개 */
+.poster .notice {
+  width: 184px;
+  margin-top: 14px;
+  background: transparent;
+  color: var(--color-action-default);
+}
+
+/* 모바일: 판이 낮아지고 이름 · 그림이 작아진다 */
+@media (max-width: 767px) {
+  .poster {
+    width: 350px;
+    padding-bottom: 10px;
+  }
+
+  .board {
+    height: 174px;
+    padding-top: 11px;
+  }
+
+  .name {
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+  }
+
+  .poster .train {
+    width: 263px;
+    margin-top: 6px;
+  }
+
+  .credit {
+    margin-top: 11px;
+  }
+
+  .poster .notice {
+    margin-top: 18px;
+  }
+}
