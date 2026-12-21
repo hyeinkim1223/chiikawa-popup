@@ -1,0 +1,258 @@
+/* P/Comparison · M/Comparison · 방문 인사이트 대기시간 비교. PC 는 왼쪽 막대 · 오른쪽 표 두 칸, 모바일은 위아래 */
+.comparison {
+  display: grid;
+  grid-template-columns: 532px 626px;
+  column-gap: 90px;
+  width: 1248px;
+  padding-bottom: 38px;
+  background: var(--color-bg-canvas);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+}
+
+.sub {
+  margin-top: 24px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* 가운데 점 양옆 띄움: 글자 크기 따라 같이 커지게 em 으로 (빈칸 두 개 · 세 개 너비) */
+.sep {
+  margin: 0 0.44em;
+}
+
+.sep_wide {
+  margin: 0 0.66em;
+}
+
+/* 평일 · 주말 한 묶음: 이름과 값 한 줄 + 막대 */
+.group {
+  margin-top: 53px;
+}
+
+.group + .group {
+  margin-top: 40px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.value {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+
+.weekday {
+  color: var(--color-chart-value);
+}
+
+.weekend {
+  color: var(--color-status-upcoming);
+}
+
+/* 막대 바탕 = 0–30분. 칠한 막대 너비는 JSX 에서 style 로 준다 */
+.track {
+  height: 14px;
+  margin-top: 6px;
+  border-radius: var(--radius-tag);
+  background: var(--color-bg-subtle);
+}
+
+.bar {
+  height: 100%;
+  border-radius: var(--radius-tag);
+}
+
+.weekday_bar {
+  background: var(--color-chart-value);
+}
+
+.weekend_bar {
+  background: var(--color-status-upcoming);
+}
+
+/* 눈금: 0분 왼쪽 · 15분 가운데 · 30분 오른쪽 */
+.axis {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin-top: 26px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.axis span:nth-child(2) {
+  text-align: center;
+}
+
+.axis span:last-child {
+  text-align: right;
+}
+
+.note {
+  min-height: 102px;
+  margin-top: 49px;
+  padding: 18px 24px;
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-note);
+}
+
+.note_title {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.note_text {
+  margin-top: 11px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* 시간대 표: 첫 칸 너비만 고정하고 평일 · 주말은 반씩 */
+.table {
+  width: 100%;
+  margin-top: 38px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.name_col {
+  width: 172px;
+}
+
+.table thead th {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-line-outline);
+  color: var(--color-text-secondary);
+  font-size: var(--text-tag);
+  line-height: var(--text-tag--line-height);
+  font-weight: var(--text-tag--font-weight);
+  text-align: right;
+}
+
+.table thead th:first-child {
+  text-align: left;
+}
+
+.table tbody th,
+.table tbody td {
+  padding: 21px 0 20px;
+  border-bottom: 1px solid var(--color-line-divider);
+  vertical-align: top;
+}
+
+.table tbody tr:first-child th,
+.table tbody tr:first-child td {
+  padding-top: 12px;
+}
+
+.table tbody th {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  text-align: left;
+}
+
+.table tbody td {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  text-align: right;
+}
+
+.legend {
+  margin-top: 49px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.legend + .legend {
+  margin-top: 16px;
+}
+
+/* 모바일: 한 칸으로 쌓고, 제목은 Lead 글꼴, 노랑 안내 상자는 뺀다 */
+@media (max-width: 767px) {
+  .comparison {
+    grid-template-columns: 350px;
+    row-gap: 24px;
+    width: 350px;
+    padding-bottom: 26px;
+  }
+
+  .title {
+    font-family: var(--font-sans);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    font-weight: var(--text-lead--font-weight);
+  }
+
+  .sub {
+    margin-top: 10px;
+  }
+
+  .group {
+    margin-top: 18px;
+  }
+
+  .group + .group {
+    margin-top: 20px;
+  }
+
+  .value {
+    font-size: var(--text-action);
+    line-height: var(--text-action--line-height);
+  }
+
+  .track {
+    height: 10px;
+    margin-top: 10px;
+  }
+
+  .axis {
+    margin-top: 10px;
+  }
+
+  .note {
+    display: none;
+  }
+
+  .table {
+    margin-top: 17px;
+  }
+
+  .name_col {
+    width: 86px;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    padding: 10px 0 8px;
+  }
+
+  .table tbody td {
+    font-size: var(--text-meta);
+    line-height: var(--text-meta--line-height);
+  }
+
+  .legend {
+    margin-top: 30px;
+  }
+
+  .legend + .legend {
+    margin-top: 10px;
+  }
+}
