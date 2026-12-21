@@ -1,0 +1,160 @@
+/* P/BranchTitle · M/BranchTitle · 지점 상세 맨 위 제목. 안쪽 1248 칸을 가운데에 두고 그 안에서 줄을 쌓는다 */
+.branch_title {
+  height: 254px;
+  border-bottom: 3px solid var(--color-line-outline);
+  background: var(--color-bg-sky);
+}
+
+.inner {
+  position: relative;
+  width: 1248px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+/* 일정 보기 · 주소 복사: 양 끝. 글자 칸 바깥 여백만큼 밖으로 뺀다 */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 2px 0 -12px;
+  padding-top: 4px;
+}
+
+/* NavItem 기본(흰 배경 172 너비)을 덮는다: 클래스 두 개 */
+.branch_title .back {
+  width: 92px;
+  background: transparent;
+  color: var(--color-action-default);
+}
+
+.copy {
+  width: 96px;
+  height: 48px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  color: var(--color-action-default);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+}
+
+.copy:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+}
+
+.name {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: var(--text-display-small);
+  line-height: var(--text-display-small--line-height);
+}
+
+.address {
+  margin-top: 12px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* 가운데 점 양옆 띄움: 글자 크기 따라 같이 커지게 em 으로 */
+.sep {
+  margin: 0 0.44em;
+}
+
+/* 날짜 · 상태 · 시간: 피그마의 칸 시작 자리에 맞춰 앞 두 칸 너비를 고정한다 */
+.today {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 34px;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+
+.date {
+  width: 222px;
+}
+
+.state {
+  width: 226px;
+}
+
+.open {
+  color: var(--color-status-open);
+}
+
+.upcoming {
+  color: var(--color-status-upcoming);
+}
+
+.closed,
+.ended {
+  color: var(--color-status-ended);
+}
+
+.hours {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+}
+
+.clock {
+  position: absolute;
+  top: 22px;
+  left: 952px;
+  width: 184px;
+  height: auto;
+}
+
+/* 모바일: 글자가 한 단계씩 작아지고 시간은 아랫줄로 내려간다 */
+@media (max-width: 767px) {
+  .branch_title {
+    height: 252px;
+  }
+
+  .inner {
+    width: auto;
+    padding: 0 20px;
+  }
+
+  .nav {
+    margin: 0 -8px 0 -10px;
+  }
+
+  .name {
+    margin-top: 8px;
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+  }
+
+  .address {
+    margin-top: 6px;
+  }
+
+  .today {
+    row-gap: 15px;
+    margin-top: 25px;
+    font-size: var(--text-action);
+    line-height: var(--text-action--line-height);
+  }
+
+  .date {
+    width: 183px;
+  }
+
+  .state {
+    width: auto;
+  }
+
+  .hours {
+    flex-basis: 100%;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+
+  .clock {
+    top: 58px;
+    left: 290px;
+    width: 82px;
+  }
+}
