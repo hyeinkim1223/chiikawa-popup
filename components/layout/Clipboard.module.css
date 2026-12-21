@@ -1,0 +1,32 @@
+/* P/Clipboard · M/Clipboard · 주소 복사에 실패했을 때 주소를 직접 고르게 보여 주는 노랑 띠 */
+.clipboard {
+  width: 1248px;
+  padding: 12px 16px 21px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-note);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.title {
+  font-weight: var(--text-tag--font-weight);
+}
+
+/* 가운데 점 양옆 띄움: 글자 크기 따라 같이 커지게 em 으로 (빈칸 두 개 너비) */
+.sep {
+  margin: 0 0.44em;
+}
+
+/* 한 번 누르면 주소 전체가 골라지게. 긴 주소는 아무 데서나 줄을 바꾼다 */
+.address {
+  margin-top: 11px;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+/* 모바일: 너비만 좁아진다 */
+@media (max-width: 767px) {
+  .clipboard {
+    width: 350px;
+  }
+}
