@@ -1,0 +1,103 @@
+/* P/InsightsTitle · M/InsightsTitle · 방문 인사이트 맨 위 제목. 안쪽 1248 칸을 가운데에 두고 그 안에서 줄을 쌓는다 */
+.insights_title {
+  height: 210px;
+  background: var(--color-bg-sky);
+}
+
+.inner {
+  position: relative;
+  width: 1248px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+/* 지점 보기 · 주소 복사: 양 끝. 글자 칸 바깥 여백만큼 밖으로 뺀다 */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-left: -12px;
+}
+
+/* NavItem 기본(흰 배경 172 너비)을 덮는다: 클래스 두 개 */
+.insights_title .back {
+  width: 110px;
+  background: transparent;
+  color: var(--color-action-default);
+}
+
+.copy {
+  width: 108px;
+  height: 48px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  color: var(--color-action-default);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+  cursor: pointer;
+}
+
+.copy:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+}
+
+.title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: var(--text-display-small);
+  line-height: var(--text-display-small--line-height);
+}
+
+.picked {
+  margin-top: 29px;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+
+/* 가운데 점 양옆 띄움: 글자 크기 따라 같이 커지게 em 으로 (빈칸 네 개 너비) */
+.sep {
+  margin: 0 0.88em;
+}
+
+.clock {
+  position: absolute;
+  top: 16px;
+  left: 1016px;
+  width: 144px;
+  height: auto;
+}
+
+/* 모바일: 글자가 한 단계씩 작아지고 시계가 오른쪽 위로 */
+@media (max-width: 767px) {
+  .insights_title {
+    height: 176px;
+  }
+
+  .inner {
+    width: auto;
+    padding: 0 20px;
+  }
+
+  .nav {
+    margin: 0 -8px 0 -12px;
+  }
+
+  .title {
+    margin-top: 14px;
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+  }
+
+  .picked {
+    margin-top: 22px;
+    font-size: var(--text-action);
+    line-height: var(--text-action--line-height);
+  }
+
+  .clock {
+    top: 40px;
+    left: 286px;
+    width: 68px;
+  }
+}
