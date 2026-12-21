@@ -1,0 +1,35 @@
+/* P/ActionBar · M/ActionBar · 지점 상세 저장 · 구매 인증 버튼 줄 */
+.action_bar {
+  display: flex;
+  gap: 18px;
+  width: 492px;
+  height: 76px;
+  padding-top: 14px;
+  background: var(--color-bg-canvas);
+}
+
+/* SaveButton 기본 188 너비를 덮는다: 클래스 두 개 */
+.action_bar .save {
+  width: 162px;
+}
+
+/* Choice 기본 164 너비를 덮고 남은 자리를 다 쓴다 */
+.action_bar .verify {
+  flex: 1;
+  width: auto;
+}
+
+/* 모바일: 위에 굵은 선이 있는 흰 줄, 화면 너비를 다 쓴다 */
+@media (max-width: 767px) {
+  .action_bar {
+    gap: 12px;
+    width: 390px;
+    padding: 12px 20px 0;
+    border-top: 2px solid var(--color-line-outline);
+    background: var(--color-bg-surface);
+  }
+
+  .action_bar .save {
+    width: 122px;
+  }
+}
