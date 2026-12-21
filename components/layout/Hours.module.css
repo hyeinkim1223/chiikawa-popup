@@ -1,0 +1,48 @@
+/* P/Hours · M/Hours · 지점 상세 운영 일정표. 이름 칸 너비를 grid 로 고정해서 값이 한 줄로 맞춰진다 */
+.hours {
+  width: 680px;
+  padding-bottom: 14px;
+  background: var(--color-bg-canvas);
+}
+
+.title {
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--color-line-outline);
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: var(--text-title--font-weight);
+}
+
+.list {
+  margin-top: 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 212px 1fr;
+  padding: 12px 0 15px;
+  border-bottom: 1px solid var(--color-line-divider);
+}
+
+.label {
+  color: var(--color-text-secondary);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.value {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* 모바일: 너비와 이름 칸만 좁아진다 */
+@media (max-width: 767px) {
+  .hours {
+    width: 350px;
+  }
+
+  .row {
+    grid-template-columns: 108px 1fr;
+  }
+}
