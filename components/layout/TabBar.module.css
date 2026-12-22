@@ -13,8 +13,8 @@
   flex-direction: column;
   justify-content: flex-start;
   gap: 4px;
-  width: 90px;
   height: 66px;
+  flex: 1;
   padding: 8px 8px 0;
   border-color: transparent;
   font-size: var(--text-tag);
@@ -25,9 +25,9 @@
   border-color: var(--color-focus-ring);
 }
 
-/* 현재 탭은 NavItem 의 2px 선(투명)만큼 안쪽 여백을 줄여서 아이콘 높이를 맞춘다 */
+/* 현재 탭은 NavItem 의 2px 선(투명)만큼 안쪽 여백을 줄여서 아이콘 높이와 칸 너비를 맞춘다 */
 .tab_bar .item[aria-current="page"] {
-  padding-top: 6px;
+  padding: 6px 6px 0;
   color: var(--color-action-default);
 }
 

@@ -101,3 +101,10 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* PC 모양은 1280px 밑으로 줄이지 않는다. 창이 더 좁으면 가로로 스크롤한다 */
+@media (min-width: 768px) {
+  body {
+    min-width: 1280px;
+  }
+}

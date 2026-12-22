@@ -1,4 +1,4 @@
-/* S01 · PC · 기본 · 메인 페이지 틀. 위에서부터 Header · Hero · Week, 그 아래 왼쪽 Filters · 오른쪽 Listing, 맨 아래 Footer */
+/* S01 · 메인 페이지 틀. 위에서부터 Header · Hero · Week, 그 아래 왼쪽 Filters · 오른쪽 Listing, 맨 아래 Footer */
 .content {
   display: grid;
   grid-template-columns: 300px 896px;
@@ -6,4 +6,12 @@
   justify-content: center;
   align-items: start;
   padding-top: 26px;
+}
+
+/* 모바일: 한 줄로 쌓는다. 좌우 여백은 Filters · Listing 이 갖고 있다 */
+@media (max-width: 767px) {
+  .content {
+    grid-template-columns: 100%;
+    padding: 0 0 15px;
+  }
 }

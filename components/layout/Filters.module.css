@@ -89,8 +89,8 @@
   }
 
   .filters .search {
-    width: 252px;
     gap: 8px;
+    flex: 1;
   }
 
   .selects,
