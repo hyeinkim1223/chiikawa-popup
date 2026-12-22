@@ -1,0 +1,9 @@
+/* S01 · PC · 기본 · 메인 페이지 틀. 위에서부터 Header · Hero · Week, 그 아래 왼쪽 Filters · 오른쪽 Listing, 맨 아래 Footer */
+.content {
+  display: grid;
+  grid-template-columns: 300px 896px;
+  column-gap: 52px;
+  justify-content: center;
+  align-items: start;
+  padding-top: 26px;
+}

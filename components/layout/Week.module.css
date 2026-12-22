@@ -70,12 +70,16 @@
   right: 50px;
   height: 3px;
   background: var(--color-line-control);
+  z-index: 0;
 }
 
 /* DayStop 기본 128×136 을 덮는다. 고르지 않은 날은 배경을 빼서 선로가 보이게 */
 .days .stop {
   width: 126px;
   height: 116px;
+  /* 고른 날 칸이 선로를 가리게 선보다 위에 둔다 */
+  position: relative;
+  z-index: 1;
 }
 
 .days .stop:not([aria-pressed="true"]):not([aria-current]) {
