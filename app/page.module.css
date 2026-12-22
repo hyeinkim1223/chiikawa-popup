@@ -8,10 +8,24 @@
   padding-top: 26px;
 }
 
+/* loading.jsx: 회색 자리. 높이를 실제 화면(Week + 목록)만큼 잡아서 바뀔 때 꼬리말이 튀지 않게 한다 */
+.loading {
+  width: 1248px;
+  min-height: 534px;
+  margin: 0 auto;
+  padding-top: 26px;
+}
+
 /* 모바일: 한 줄로 쌓는다. 좌우 여백은 Filters · Listing 이 갖고 있다 */
 @media (max-width: 767px) {
   .content {
     grid-template-columns: 100%;
     padding: 0 0 15px;
+  }
+
+  .loading {
+    width: auto;
+    min-height: 280px;
+    padding: 20px 20px 0;
   }
 }
