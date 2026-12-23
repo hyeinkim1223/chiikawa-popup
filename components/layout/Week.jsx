@@ -4,7 +4,7 @@ import DayStop from "../ui/DayStop";
 import styles from "./Week.module.css";
 
 // days: [{ date: "2026-12-14", day: 14, weekday: "월", count: 1 }, ...] 7칸, selected: 고른 날짜 "2026-12-15"
-// today: 오늘 날짜 "2026-12-15". 그 칸은 노랑 + "오늘"
+// today: 오늘 날짜 "2026-12-15". 다른 날을 고르면 그 칸은 노랑 + "오늘 15"
 export default function Week({ days, selected, onPrev, onSelect, onNext, onPickDate, today }) {
   // "2026-12-15" → 2026, 12, 15 숫자 세 개로 나눈다
   const [year, month, date] = selected.split("-").map(Number);
@@ -30,7 +30,7 @@ export default function Week({ days, selected, onPrev, onSelect, onNext, onPickD
           <DayStop
             key={item.date}
             // span 두 개로 나눠야 모바일에서 요일을 위로 올릴 수 있다
-            day={<><span>{item.day}</span> <span>{item.weekday}</span></>}
+            day={<><span>{item.day}</span> <span>{item.date === today && item.date !== selected ? "오늘" : item.weekday}</span></>}
             count={item.count}
             selected={item.date === selected}
             today={item.date === today}

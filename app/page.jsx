@@ -3,18 +3,18 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import FilterPanel from "../components/layout/FilterPanel";
 import Filters from "../components/layout/Filters";
 import Footer from "../components/layout/Footer";
 import Header from "../components/layout/Header";
 import Hero from "../components/layout/Hero";
 import Listing from "../components/layout/Listing";
+import Scrim from "../components/layout/Scrim";
 import TabBar from "../components/layout/TabBar";
 import Week from "../components/layout/Week";
-import { getBranches } from "../lib/popups";
+import Notice from "../components/ui/Notice";
+import { getBranches, TODAY } from "../lib/popups";
 import styles from "./page.module.css";
-
-// 오늘. 기획서 예시 날짜로 고정해 둔다
-const TODAY = "2026-12-15";
 
 // 이번 주 7칸. count: 그날 운영하는 지점 수
 const DAYS = [
@@ -40,29 +40,71 @@ export default function Home() {
   // 주소에 적힌 검색어. 없으면 빈 글자
   const q = searchParams.get("q") ?? "";
 
+  // 주소에 적힌 지역. 없으면 "전체"
+  const savedRegion = searchParams.get("region") ?? "전체";
+
+  // 주소에 적힌 입장 방식. 없으면 빈 글자
+  const savedEntry = searchParams.get("entry") ?? "";
+
+  // 고른 날짜 · 검색어 · 지역 · 입장 방식에 모두 맞는 지점들
+  const list = getBranches(day.date, q, savedRegion, savedEntry);
+
+  // list 에서 쉬는 지점(state 가 "closed") 하나. 없으면 undefined
+  const closed = list.find((item) => item.state === "closed");
+
   // 검색칸에 쓰고 있는 글자. [조건 적용]을 눌러야 주소에 적힌다
   const [keyword, setKeyword] = useState(q);
 
-  // 주소에 날짜와 검색어를 적는다: "/?date=2026-12-19&q=부산"
-  // encodeURIComponent: 검색어에 & 같은 글자가 있어도 주소가 안 깨지게 바꿔 준다
-  function moveTo(date, word) {
-    router.push(`/?date=${date}&q=${encodeURIComponent(word)}`);
+  // 필터 창이 열렸는지 기억하는 상태. 열림 true / 닫힘 false, 처음에는 닫혀 있다
+  const [isOpen, setIsOpen] = useState(false);
+
+  // 창에서 고른 지역. 처음에는 "전체"
+  const [region, setRegion] = useState("전체");
+
+  // 창에서 고른 입장 방식 entry. 처음에는 아무것도 안 골라서 빈 글자
+  const [entry, setEntry] = useState("");
+
+  // 지금 주소의 조건은 그대로 두고, 받은 것만 바꿔서 주소에 적는다. moveTo({ q: "부산" }) 이면 검색어만 바뀐다
+  function moveTo(changes) {
+    const next = new URLSearchParams(searchParams);
+    Object.entries(changes).forEach(([name, value]) => next.set(name, value));
+    router.push(`/?${next}`);
   }
 
-  // 날짜를 누르면 날짜만 바꾸고 검색어는 그대로 둔다
+  // 날짜를 누르면 날짜만 바꾼다
   function handleSelect(date) {
-    moveTo(date, q);
+    moveTo({ date });
   }
 
-  // [조건 적용]을 누르면 날짜는 그대로 두고 검색어만 바꾼다. trim: 앞뒤 빈칸 지우기
+  // [조건 적용]을 누르면 검색어만 바꾼다. trim: 앞뒤 빈칸 지우기
   function handleApply() {
-    moveTo(day.date, keyword.trim());
+    moveTo({ q: keyword.trim() });
   }
 
-  // [초기화]를 누르면 검색칸과 주소의 검색어를 둘 다 비운다. 날짜는 그대로 둔다
+  // [초기화]를 누르면 검색칸을 비우고, 주소의 검색어 · 지역 · 입장 방식을 처음으로 되돌린다. 날짜는 그대로 둔다
   function handleReset() {
     setKeyword("");
-    moveTo(day.date, "");
+    moveTo({ q: "", region: "전체", entry: "" });
+  }
+
+  // 전체 지역 · 전체 방식 · (모바일) 필터 버튼을 누를 때
+  function handleOpen() {
+    // 필터 창을 연다
+    setIsOpen(true);
+  }
+
+  // [닫기]나 창 바깥 어두운 곳을 누를 때
+  function handleClose() {
+    // 필터 창을 닫는다
+    setIsOpen(false);
+  }
+
+  // 창 안의 [조건 적용]을 누를 때
+  function handleFilterApply() {
+    // 창에서 고른 지역과 입장 방식을 주소에 적는다
+    moveTo({ region: region, entry: entry });
+    // 창을 닫는다
+    setIsOpen(false);
   }
 
   return (
@@ -78,18 +120,56 @@ export default function Home() {
             entry="전체 방식"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
+            onOpenFilters={handleOpen}
+            onRegion={handleOpen}
+            onEntry={handleOpen}
             onApply={handleApply}
             onReset={handleReset}
           />
           <Listing
             title={`12월 ${day.day}일 ${day.weekday}요일`}
+            date={day.date}
             isToday={TODAY === day.date}
-            list={getBranches(day.date, q)}
+            list={list}
           />
+
+          {/* 쉬는 지점이 있을 때만 노란 상자를 보여준다 */}
+          {closed && (
+            <Notice
+              state="empty"
+              // "16일은 정기 휴점이에요" (숫자는 고른 날짜에 따라 바뀐다)
+              title={`${day.day}일은 정기 휴점이에요`}
+              // "17일 목요일 11시에 다시 열어요." ("17일 목요일 11시" 는 쉬는 지점의 reopenTime 에 들어 있다)
+              message={`${closed.reopenTime}에 다시 열어요.`}
+              className={styles.notice}
+            />
+          )}
         </div>
       </main>
       <Footer />
       <TabBar />
+
+      {/* 필터 창이 열려 있을 때만 보여준다 */}
+      {isOpen && (
+        <div className={styles.modal} role="dialog" aria-modal="true" aria-label="지역과 입장 방식">
+          <Scrim onClose={handleClose} />
+          <div className={styles.panel}>
+            <FilterPanel
+              // 지금 고른 지역. 이 버튼이 분홍색이 된다
+              region={region}
+              // 지역을 누르면 부르는 함수. FilterPanel 이 누른 글자("서울")를 넣어서 부른다
+              onRegion={setRegion}
+              // 지금 고른 입장 방식
+              entry={entry}
+              // 입장 방식을 누르면 부르는 함수
+              onEntry={setEntry}
+              onClose={handleClose}
+              // [조건 적용]을 누르면 부르는 함수
+              onApply={handleFilterApply}
+            />
+          </div>
+        </div>
+      )}
     </>
   );
 }

@@ -92,6 +92,13 @@
   gap: 0.25em;
 }
 
+/* PC: 오늘 칸만 글자 순서를 뒤집어 "오늘 15" 로 */
+@media (min-width: 768px) {
+  .stop[aria-current]:not([aria-pressed="true"]) > span:first-child {
+    flex-direction: row-reverse;
+  }
+}
+
 /* 모바일: 이전 주 · 날짜 선택 · 다음 주가 한 줄, 그 아래 날짜 7칸 */
 @media (max-width: 767px) {
   .week {
@@ -150,6 +157,8 @@
     flex-direction: column-reverse;
     align-items: center;
     gap: 0;
+    /* "오늘" 이 좁은 칸에서 두 줄로 꺾이지 않게 */
+    white-space: nowrap;
     font-family: var(--font-sans);
     font-size: var(--text-tag);
     line-height: var(--text-tag--line-height);

@@ -22,5 +22,5 @@ export const Empty = {
 };
 
 export const Today = {
-  args: { day: "17 목", today: true },
+  args: { day: "오늘", today: true },
 };

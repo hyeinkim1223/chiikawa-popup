@@ -1,0 +1,51 @@
+// S02 · 지점 상세. 폴더 이름이 [slug] 라서 /popups/seoul-forest 와 /popups/busan 이 모두 이 파일로 온다
+import { notFound } from "next/navigation";
+import BranchTitle from "../../../components/layout/BranchTitle";
+import Footer from "../../../components/layout/Footer";
+import Header from "../../../components/layout/Header";
+import TabBar from "../../../components/layout/TabBar";
+import { checkDate, formatDate, getBranch, getSlugs, getState } from "../../../lib/popups";
+
+// Next 에게 어떤 지점 주소가 있는지 미리 알려준다. 그러면 빌드할 때 페이지를 미리 만들어 둔다
+export function generateStaticParams() {
+  return getSlugs();
+}
+
+export default async function BranchPage({ params, searchParams }) {
+  // 주소에 적힌 지점: /popups/busan 이면 slug 는 "busan"
+  const { slug } = await params;
+  const branch = getBranch(slug);
+
+  // 없는 지점이면 '페이지를 찾을 수 없어요' 화면(not-found.jsx)을 띄운다
+  if (!branch) {
+    notFound();
+  }
+
+  // 주소의 ? 뒤에 적힌 값들이 담긴 상자. ?date=2026-12-19 면 date 는 "2026-12-19"
+  const { date } = await searchParams;
+
+  // 날짜가 없거나 이상하면 오늘로 바꾼다
+  const day = checkDate(date);
+
+  return (
+    <>
+      <Header />
+      <main>
+        <BranchTitle
+          // 지점 이름
+          name={branch.name}
+          area={branch.area}
+          place={branch.place}
+          // "12월 19일 토요일". formatDate 에 고른 날짜를 넣으면 이 글자로 바꿔 준다
+          date={formatDate(day)}
+          state={getState(branch, day)}
+          // 영업시간 "12:00–18:00"
+          hours={branch.hours}
+          entry={branch.entry}
+        />
+      </main>
+      <Footer />
+      <TabBar />
+    </>
+  );
+}

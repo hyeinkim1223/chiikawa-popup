@@ -1,6 +1,7 @@
 // P/BranchTitle · M/BranchTitle · 지점 상세 맨 위 제목. 일정 보기 · 주소 복사 + 지점 이름 · 위치 · 오늘 운영
 // 그림 ©ナガノ/ちいかわ製作委員会 · https://www.anime-chiikawa.jp/
 import Image from "next/image";
+import CopyButton from "../ui/CopyButton";
 import NavItem from "../ui/NavItem";
 import styles from "./BranchTitle.module.css";
 
@@ -13,17 +14,14 @@ const LABEL = {
 };
 
 // name: "별빛 마켓  서울숲점", area: "서울 성동구", place: "1층 중앙홀", date: "12월 15일 화요일"
-// state: "open" | "closed" | "upcoming" | "ended", hours: "11:00–19:00", entry: "현장 대기", onCopy: 주소 복사를 누를 때
-export default function BranchTitle({ name, area, place, date, state, hours, entry, onCopy }) {
+// state: "open" | "closed" | "upcoming" | "ended", hours: "11:00–19:00", entry: "현장 대기"
+export default function BranchTitle({ name, area, place, date, state, hours, entry }) {
   return (
     <section className={styles.branch_title}>
       <div className={styles.inner}>
         <div className={styles.nav}>
           <NavItem href="/" className={styles.back}>일정 보기</NavItem>
-          {/* 페이지 이동이 아니라 버튼. 실제 복사는 부모가 onCopy 에서 한다 */}
-          <button type="button" className={styles.copy} onClick={onCopy}>
-            주소 복사
-          </button>
+          <CopyButton className={styles.copy} />
         </div>
 
         <h1 className={styles.name}>{name}</h1>

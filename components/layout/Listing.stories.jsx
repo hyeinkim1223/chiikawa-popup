@@ -27,6 +27,7 @@ const meta = {
   parameters: { layout: "fullscreen" },
   args: {
     title: "12월 15일 화요일",
+    date: "2026-12-15",
     isToday: true,
     list: [seoulForest, busan],
   },
@@ -45,11 +46,12 @@ export const One = {
 export const Several = {
   args: {
     title: "12월 19일 토요일",
+    date: "2026-12-19",
     isToday: false,
     list: [
       seoulForest,
       { ...busan, hours: "11:00–19:00" },
-      { ...seoulForest, id: "daegu", state: "closed", name: "별빛 마켓  대구점", area: "대구 중구", hours: "휴점" },
+      { ...seoulForest, id: "daegu", state: "closed", name: "별빛 마켓  대구점", area: "대구 중구", reopenDate: "12월 20일", reopenDay: "20일" },
     ],
   },
 };

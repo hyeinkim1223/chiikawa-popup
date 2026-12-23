@@ -50,6 +50,16 @@
   border-bottom: none;
 }
 
+/* 목록 아래에 휴점 안내 상자가 오면 마지막 지점에도 선을 긋는다 */
+.listing:not(:last-child) .item:last-child {
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--color-line-divider);
+}
+
+.mobile_only {
+  display: none;
+}
+
 /* BranchRow 기본(550×110, 흰 바탕+테두리)을 목록 안에서는 꽉 차고 바탕 없이 */
 .listing .row {
   width: 100%;
@@ -79,7 +89,8 @@
     margin-top: 11px;
   }
 
-  .item {
+  .item,
+  .listing:not(:last-child) .item:last-child {
     padding-bottom: 0;
     border-bottom: none;
   }
@@ -90,5 +101,9 @@
 
   .pc_only {
     display: none;
+  }
+
+  .mobile_only {
+    display: inline;
   }
 }

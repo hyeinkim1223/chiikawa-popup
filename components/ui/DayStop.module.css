@@ -32,6 +32,7 @@
 
 .today {
   background: var(--color-bg-note);
+  border: 2px solid var(--color-line-outline);
 }
 
 .day {
@@ -47,8 +48,9 @@
   border-radius: 999px;
   background: var(--color-bg-selected);
 }
-/* 선택된 칸 안의 동그라미만 흰색 */
-.selected .dot {
+/* 선택된 칸 · 오늘 칸 안의 동그라미만 흰색 */
+.selected .dot,
+.today .dot {
   background: var(--color-bg-surface);
 }
 

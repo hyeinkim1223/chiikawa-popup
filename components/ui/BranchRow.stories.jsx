@@ -8,6 +8,7 @@ const meta = {
   },
   args: {
     name: "별빛 마켓  서울숲점",
+    href: "/popups/star-market",
     insight: "/popups/star-market/insights",
   },
 };

@@ -1,4 +1,3 @@
-import { fn } from "storybook/test";
 import BranchTitle from "./BranchTitle";
 
 const meta = {
@@ -13,7 +12,6 @@ const meta = {
     state: "open",
     hours: "11:00–19:00",
     entry: "현장 대기",
-    onCopy: fn(),
   },
 };
 export default meta;
