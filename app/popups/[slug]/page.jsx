@@ -11,6 +11,22 @@ export function generateStaticParams() {
   return getSlugs();
 }
 
+// 지점마다 다른 탭 제목. 이름이 generateMetadata 라서 Next 가 알아서 부른다
+export async function generateMetadata({ params }) {
+  // 주소에 적힌 지점 이름표 "busan" 을 꺼낸다
+  const { slug } = await params;
+  // 그 이름표를 가진 지점 하나를 찾는다
+  const branch = getBranch(slug);
+
+  // 없는 지점이면 탭 제목을 따로 정하지 않는다. layout.jsx 의 "팝업수첩" 이 그대로 나온다
+  if (!branch) {
+    return {};
+  }
+
+  // "별빛 마켓 부산점 | 팝업수첩" (앞의 지점 이름은 바뀐다)
+  return { title: `${branch.name} | 팝업수첩` };
+}
+
 export default async function BranchPage({ params, searchParams }) {
   // 주소에 적힌 지점: /popups/busan 이면 slug 는 "busan"
   const { slug } = await params;

@@ -45,3 +45,6 @@ storybook-static
 
 # IntelliJ
 .idea/
+
+# SQLite 파일 (내 컴퓨터에만)
+/data/

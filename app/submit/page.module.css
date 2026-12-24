@@ -1,0 +1,158 @@
+/* S11 · 팝업 등록 1단계. 위에서부터 단계 줄, 왼쪽 기본 정보 · 오른쪽 포스터, 맨 아래 버튼 줄 */
+.submit {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 1248px;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+}
+
+/* StepStop 기본 너비 232 를 덮는다: 클래스 두 개 */
+.steps .step {
+  width: 184px;
+}
+
+/* 단계 사이를 잇는 선 */
+.line {
+  width: 32px;
+  height: 2px;
+  background: var(--color-line-outline);
+}
+
+.draft {
+  display: flex;
+  gap: 16px;
+}
+
+.draft .save {
+  width: 144px;
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 584px;
+  padding: 16px 40px 16px 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-small);
+  line-height: var(--text-display-small--line-height);
+}
+
+.guide {
+  margin-top: 4px;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* Field 기본 너비 260 을 덮는다: 자리만큼 꽉 */
+.submit .field {
+  width: 100%;
+}
+
+.notice,
+.meta {
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.notice {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-line-divider);
+}
+
+.poster {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 616px;
+  padding: 24px 32px;
+  border: 1px solid var(--color-line-divider);
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-surface);
+}
+
+.poster_title {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: var(--text-title--font-weight);
+}
+
+.poster .evidence {
+  width: 100%;
+  height: 104px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.actions .next {
+  width: 228px;
+}
+
+/* 모바일: 한 줄로 쌓는다. 세부 크기는 모바일 시안을 보고 맞춘다 */
+@media (max-width: 767px) {
+  .submit {
+    width: auto;
+    padding: 20px;
+  }
+
+  .progress,
+  .body,
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    height: auto;
+  }
+
+  .steps .step {
+    flex: 1;
+    width: auto;
+    font-size: var(--text-meta);
+  }
+
+  .line {
+    width: 8px;
+  }
+
+  .info,
+  .poster {
+    width: auto;
+    padding: 0;
+  }
+
+  .poster {
+    padding: 20px;
+  }
+
+  .actions .next {
+    width: 100%;
+  }
+}

@@ -6,8 +6,16 @@ import styles from "./Filters.module.css";
 
 // 검색어와 고른 조건은 부모가 갖고, 누르면 부모가 준 함수를 부른다
 export default function Filters({value, onChange, region, entry, onOpenFilters, onRegion, onEntry, onApply, onReset}) {
+    // 검색칸에서 엔터를 칠 때
+    function handleSubmit(e) {
+        // 새로고침을 막는다
+        e.preventDefault();
+        // [조건 적용]을 누른 것과 똑같이, 부모가 준 함수를 부른다
+        onApply();
+    }
+
     return (
-        <section className={styles.filters} aria-label="검색과 조건">
+        <form className={styles.filters} aria-label="검색과 조건" onSubmit={handleSubmit}>
             <Field
                 className={styles.search}
                 label="행사명 또는 지점"
@@ -44,6 +52,6 @@ export default function Filters({value, onChange, region, entry, onOpenFilters, 
             <button type="button" className={styles.reset} onClick={onReset}>
                 초기화
             </button>
-        </section>
+        </form>
     );
 }

@@ -9,11 +9,12 @@ const MESSAGE = {
 };
 
 // state: "empty" | "checking" | "ready" | "error", label: 증빙 이름, error: 에러 이유
-export default function Evidence({ state, label, error}) {
+// className: 쓰는 곳에서 크기를 바꿀 때 덧붙인다 (예: 팝업 등록)
+export default function Evidence({ state, label, error, className = "" }) {
   const message = error ? `${error} · 다시 선택` : MESSAGE[state];
 
   return (
-    <div className={`${styles.evidence} ${styles[state]}`}>
+    <div className={`${styles.evidence} ${styles[state]} ${className}`}>
       <p className={styles.label}>{label}</p>
       <p className={styles.message}>{message}</p>
     </div>

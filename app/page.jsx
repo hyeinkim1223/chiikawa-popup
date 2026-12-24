@@ -46,6 +46,12 @@ export default function Home() {
   // 주소에 적힌 입장 방식. 없으면 빈 글자
   const savedEntry = searchParams.get("entry") ?? "";
 
+  // 왼쪽 지역 버튼에 보여줄 글자. 적용된 지역이 "전체"면 "전체 지역", 아니면 그 지역 이름
+  const regionLabel = savedRegion === "전체" ? "전체 지역" : savedRegion;
+
+  // 왼쪽 입장 방식 버튼에 보여줄 글자. 적용된 게 없으면 "전체 방식", 있으면 그 입장 방식
+  const entryLabel = savedEntry === "" ? "전체 방식" : savedEntry;
+
   // 고른 날짜 · 검색어 · 지역 · 입장 방식에 모두 맞는 지점들
   const list = getBranches(day.date, q, savedRegion, savedEntry);
 
@@ -89,6 +95,10 @@ export default function Home() {
 
   // 전체 지역 · 전체 방식 · (모바일) 필터 버튼을 누를 때
   function handleOpen() {
+    // 창에서 고른 지역을, 주소에 적힌 지역으로 맞춘다
+    setRegion(savedRegion);
+    // 창에서 고른 입장 방식을, 주소에 적힌 입장 방식으로 맞춘다
+    setEntry(savedEntry);
     // 필터 창을 연다
     setIsOpen(true);
   }
@@ -97,6 +107,14 @@ export default function Home() {
   function handleClose() {
     // 필터 창을 닫는다
     setIsOpen(false);
+  }
+
+  // 창 안의 [초기화]를 누를 때. 창은 그대로 열려 있고, 고른 것만 처음으로 돌아간다
+  function handleFilterReset() {
+    // 고른 지역을 처음 값으로 되돌린다
+    setRegion("전체");
+    // 고른 입장 방식을 처음 값으로 되돌린다
+    setEntry("");
   }
 
   // 창 안의 [조건 적용]을 누를 때
@@ -116,8 +134,8 @@ export default function Home() {
 
         <div className={styles.content}>
           <Filters
-            region="전체 지역"
-            entry="전체 방식"
+            region={regionLabel}
+            entry={entryLabel}
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             onOpenFilters={handleOpen}
@@ -144,6 +162,16 @@ export default function Home() {
               className={styles.notice}
             />
           )}
+
+          {/* 조건에 맞는 지점이 하나도 없을 때만 안내를 보여준다 */}
+          {list.length === 0 && (
+            <Notice
+              state="empty"
+              title="검색 결과 없음"
+              message="날짜를 바꾸거나 조건을 해제하세요"
+              className={styles.notice}
+            />
+          )}
         </div>
       </main>
       <Footer />
@@ -164,6 +192,8 @@ export default function Home() {
               // 입장 방식을 누르면 부르는 함수
               onEntry={setEntry}
               onClose={handleClose}
+              // [초기화]를 누르면 부르는 함수
+              onReset={handleFilterReset}
               // [조건 적용]을 누르면 부르는 함수
               onApply={handleFilterApply}
             />
