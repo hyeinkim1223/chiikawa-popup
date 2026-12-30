@@ -1,0 +1,6 @@
+/* 저장 버튼 자리. 시안 링크를 받으면 맞춘다 */
+.save {
+  display: flex;
+  justify-content: center;
+  padding: 32px 20px;
+}

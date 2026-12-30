@@ -4,7 +4,11 @@ import BranchTitle from "../../../components/layout/BranchTitle";
 import Footer from "../../../components/layout/Footer";
 import Header from "../../../components/layout/Header";
 import TabBar from "../../../components/layout/TabBar";
+import SaveButton from "../../../components/ui/SaveButton";
 import { checkDate, formatDate, getBranch, getSlugs, getState } from "../../../lib/popups";
+import { isSavedBranch } from "../../../lib/saved";
+import { savePlace, unsavePlace } from "../../me/saved/actions";
+import styles from "./page.module.css";
 
 // Next 에게 어떤 지점 주소가 있는지 미리 알려준다. 그러면 빌드할 때 페이지를 미리 만들어 둔다
 export function generateStaticParams() {
@@ -43,6 +47,9 @@ export default async function BranchPage({ params, searchParams }) {
   // 날짜가 없거나 이상하면 오늘로 바꾼다
   const day = checkDate(date);
 
+  // 이미 저장한 지점이면 true
+  const isSaved = isSavedBranch(slug);
+
   return (
     <>
       <Header />
@@ -59,6 +66,13 @@ export default async function BranchPage({ params, searchParams }) {
           hours={branch.hours}
           entry={branch.entry}
         />
+        {/* 저장한 지점이면 해제하는 함수, 아니면 저장하는 함수 */}
+        <form action={isSaved ? unsavePlace : savePlace} className={styles.save}>
+          {/* 숨은 칸: 어떤 지점인지 이름표를 같이 보낸다 */}
+          <input type="hidden" name="slug" value={slug} />
+          {/* state: 저장한 지점이면 "on", 아니면 "off" */}
+          <SaveButton type="submit" state={isSaved ? "on" : "off"} />
+        </form>
       </main>
       <Footer />
       <TabBar />

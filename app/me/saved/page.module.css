@@ -1,0 +1,91 @@
+/* S06 · 저장한 곳. 맨 위 겨울 승강장은 내 기록의 Station 을 같이 쓴다 */
+.saved {
+  width: 1036px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+/* 왼쪽 끝에 개수, 오른쪽 끝에 기준 시각 */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 20px;
+}
+
+.count {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+}
+
+.meta {
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.empty,
+.place {
+  border-top: 1px solid var(--color-line-divider);
+}
+
+.empty {
+  padding: 32px 0;
+}
+
+.empty_link {
+  color: var(--color-action-default);
+  font-weight: var(--text-action--font-weight);
+}
+
+/* 한 줄: 이름 · 다음 운영일 · 저장 해제 */
+.place {
+  display: grid;
+  grid-template-columns: 1fr 328px 164px;
+  align-items: center;
+  column-gap: 32px;
+  min-height: 133px;
+  padding: 20px 0;
+}
+
+/* pre-wrap: 이름 속 빈칸 두 개를 그대로 보여준다 */
+.name {
+  min-width: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  font-weight: var(--text-title--font-weight);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.open {
+  margin-bottom: 4px;
+  color: var(--color-status-open);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+
+/* SaveButton 기본 너비 188 을 덮는다: 클래스 두 개 */
+.place .unsave {
+  width: 164px;
+}
+
+/* 모바일: 한 줄에 하나씩 쌓는다. 세부 크기는 모바일 시안을 보고 맞춘다 */
+@media (max-width: 767px) {
+  .saved {
+    width: auto;
+    padding: 20px;
+  }
+
+  .place {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+
+  .place .unsave {
+    width: 100%;
+  }
+}

@@ -116,6 +116,255 @@
   width: 228px;
 }
 
+/* 여기부터 2단계 · 운영 정보. 왼쪽 1단계 자료 · 오른쪽 새로 적는 칸 */
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 400px;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+/* 하늘색 포스터 판: 눈길 그림 위에 행사명과 열차 */
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 350px;
+  min-height: 252px;
+  padding: 13px 7px 0;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-sky) url("/illustrations/snow-line.png") center 46px / 520px auto no-repeat;
+  text-align: center;
+}
+
+.board_name {
+  font-family: var(--font-display);
+  font-size: var(--text-display-small);
+  line-height: var(--text-display-small--line-height);
+}
+
+.source_name {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+
+.source_link {
+  color: var(--color-action-default);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.source_credit {
+  width: 350px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line-divider);
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.source .edit {
+  width: 144px;
+}
+
+.schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 824px;
+  padding: 24px 32px;
+  border: 1px solid var(--color-line-divider);
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-surface);
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+/* Field 기본 너비 260 을 덮는다: 클래스 두 개. 줄어들지 않게 고정 */
+.row .region {
+  flex-shrink: 0;
+  width: 152px;
+}
+
+.row .store {
+  flex-shrink: 0;
+  width: 200px;
+}
+
+.row .interval {
+  flex-shrink: 0;
+  width: 224px;
+}
+
+.closed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.closed_text {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.closed .closed_reset {
+  flex-shrink: 0;
+  width: 128px;
+}
+
+/* 하늘색 운영표: 하루에 한 칸, 한 줄에 7칸. 좁으면 알아서 다음 줄로 넘어간다 */
+.table {
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-sky);
+}
+
+.table_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-line-control);
+}
+
+.table_month {
+  color: var(--color-status-upcoming);
+  font-size: var(--text-tag);
+  line-height: var(--text-tag--line-height);
+  font-weight: var(--text-tag--font-weight);
+}
+
+.table_title {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(94px, 1fr));
+  row-gap: 8px;
+  padding-top: 8px;
+  text-align: center;
+}
+
+/* 누르는 칸. 누르면 휴점이 된다 */
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 52px;
+  padding: 4px 0;
+  border-radius: var(--radius-tag);
+  cursor: pointer;
+}
+
+.day:hover {
+  background: var(--color-bg-surface);
+}
+
+.day:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+}
+
+.day_label {
+  font-size: var(--text-tag);
+  line-height: var(--text-tag--line-height);
+  font-weight: var(--text-tag--font-weight);
+}
+
+.day_hours,
+.day_closed {
+  color: var(--color-status-open);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.day_closed {
+  color: var(--color-status-error);
+}
+
+.entry_title {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+}
+
+.entries {
+  display: flex;
+  gap: 8px;
+}
+
+/* Choice 기본 너비 164 를 덮는다: 클래스 두 개 */
+.entries .entry {
+  width: 160px;
+}
+
+.actions .prev {
+  width: 152px;
+}
+
+/* 여기부터 3단계 · 공개 전 검토. 시안이 없어서 1·2단계 모양을 따른다 */
+.edit_link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 176px;
+  height: 48px;
+  border: 2px solid var(--color-line-control);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface);
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+/* 한 줄에 이름 · 값 */
+.review_row {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-line-divider);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  overflow-wrap: anywhere;
+}
+
+.review_row dt {
+  flex-shrink: 0;
+  width: 104px;
+  color: var(--color-text-secondary);
+}
+
+.review_row dd {
+  min-width: 0;
+}
+
+.review_form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Notice 기본 너비 270 · 높이 120 을 덮는다: 클래스 두 개 */
+.submit .result {
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  padding: 16px 24px;
+}
+
 /* 모바일: 한 줄로 쌓는다. 세부 크기는 모바일 시안을 보고 맞춘다 */
 @media (max-width: 767px) {
   .submit {
@@ -153,6 +402,35 @@
   }
 
   .actions .next {
+    width: 100%;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+
+  .source,
+  .schedule,
+  .board,
+  .source_credit,
+  .row .region,
+  .row .store,
+  .row .interval,
+  .actions .prev {
+    width: 100%;
+  }
+
+  .schedule {
+    padding: 20px;
+  }
+
+  .review_form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .review_form > label,
+  .edit_link {
     width: 100%;
   }
 }

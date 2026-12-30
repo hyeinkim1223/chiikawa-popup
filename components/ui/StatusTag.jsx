@@ -10,10 +10,11 @@ const LABEL = {
 };
 
 // state: "draft" | "pending" | "approved" | "rejected". 글자는 state 로 정해져서 따로 받지 않는다
-export default function StatusTag({ state }) {
+// className: 쓰는 곳에서 크기를 바꿀 때 덧붙인다 (예: 내 기록)
+export default function StatusTag({ state, className = "" }) {
   const label = LABEL[state];
 
   return (
-    <span className={`${styles.status_tag} ${styles[state]}`}>{label}</span>
+    <span className={`${styles.status_tag} ${styles[state]} ${className}`}>{label}</span>
   );
 }

@@ -1,0 +1,193 @@
+/* S07 · 내 기록. 맨 위 겨울 승강장: 그림은 가운데를 기준으로 놓아서 화면이 넓어져도 가운데에 모인다 */
+.station {
+  position: relative;
+  height: 258px;
+  overflow: hidden;
+  background: var(--color-bg-sky) url("/illustrations/snow-line.png") center 28px / 720px 230px repeat-x;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-small);
+  line-height: var(--text-display-small--line-height);
+  text-align: center;
+}
+
+/* TrainScene 기본 너비 336 을 덮는다: 클래스 두 개 */
+.station .train {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  width: 476px;
+  transform: translateX(-50%);
+}
+
+.clock {
+  position: absolute;
+  top: 78px;
+  left: calc(50% - 494px);
+  width: 112px;
+  height: auto;
+}
+
+.shoppers {
+  position: absolute;
+  top: 112px;
+  left: calc(50% + 328px);
+  width: 204px;
+  height: 104px;
+}
+
+.shoppers > img {
+  position: absolute;
+  height: auto;
+}
+
+.hachiware {
+  top: 19px;
+  left: 2px;
+  width: 68px;
+}
+
+.bag {
+  top: 1px;
+  left: 104px;
+  width: 98px;
+}
+
+.chiikawa {
+  top: 27px;
+  left: 58px;
+  width: 69px;
+}
+
+.records {
+  width: 1120px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.meta,
+.time {
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+}
+
+.meta {
+  padding-bottom: 16px;
+}
+
+/* time 의 빈칸 두 개를 그대로 보여준다 */
+.time {
+  white-space: pre;
+}
+
+.empty,
+.record {
+  border-top: 1px solid var(--color-line-divider);
+}
+
+.empty {
+  padding: 32px 0;
+}
+
+.empty_link {
+  color: var(--color-action-default);
+  font-weight: var(--text-action--font-weight);
+}
+
+/* 한 줄: 상태 · 유형 · 시각 · 이름 · 버튼. 이름 길이가 달라도 칸이 줄마다 맞게 grid 로 나눈다 */
+.record {
+  display: grid;
+  grid-template-columns: 112px 72px 88px 1fr 144px;
+  align-items: center;
+  column-gap: 64px;
+  min-height: 105px;
+  padding: 16px 0;
+}
+
+/* StatusTag 기본 너비 132 를 덮는다: 클래스 두 개 */
+.record .status {
+  width: 112px;
+}
+
+.kind,
+.go {
+  font-size: var(--text-action);
+  line-height: var(--text-action--line-height);
+  font-weight: var(--text-action--font-weight);
+}
+
+.name {
+  min-width: 0;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  font-weight: var(--text-lead--font-weight);
+  overflow-wrap: anywhere;
+}
+
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface);
+}
+
+.go:hover {
+  background: var(--color-bg-selected);
+}
+
+/* 모바일: 화면이 767px 보다 좁을 때만 아래 모양으로 바뀐다 */
+@media (max-width: 767px) {
+  .station {
+    height: 178px;
+    background-position: center 54px;
+    background-size: 390px 125px;
+  }
+
+  .station .train {
+    top: 66px;
+    width: 256px;
+  }
+
+  /* 역시계와 쇼핑 승객은 자리가 없어서 안 보이게 한다 */
+  .clock,
+  .shoppers {
+    display: none;
+  }
+
+  .records {
+    width: auto;
+    padding: 20px;
+  }
+
+  /* 기록 한 줄. PC 는 grid 로 한 줄, 모바일은 두 줄 */
+  .record {
+    display: flex;
+    /* 한 줄에 다 안 들어가면 다음 줄로 넘긴다 */
+    flex-wrap: wrap;
+    /* 양 끝에 붙이고, 사이는 똑같이 벌린다 */
+    justify-content: space-between;
+    gap: 13px 16px;
+    min-height: 0;
+    padding: 13px 0;
+  }
+
+  .record .status {
+    width: 84px;
+  }
+
+  /* 이름 너비. 전체(100%)에서 버튼 112px 과 사이 16px 을 뺀 만큼. 그래야 버튼이 바로 옆에 온다 */
+  .name {
+    width: calc(100% - 112px - 16px);
+    font-size: var(--text-action);
+    line-height: var(--text-action--line-height);
+  }
+
+  .go {
+    width: 112px;
+  }
+}

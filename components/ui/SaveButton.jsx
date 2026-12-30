@@ -10,8 +10,9 @@ const LABEL = {
 };
 
 // state: "off" | "on" | "pending" | "failed"
+// type: 폼을 보낼 때는 "submit"
 // className: 쓰는 곳에서 크기를 바꿀 때 덧붙인다 (예: ActionBar 저장)
-export default function SaveButton({ state = "off", onClick, className = "" }) {
+export default function SaveButton({ state = "off", type = "button", onClick, className = "" }) {
   // 저장 중이면 못 누르게 막는다
   const isPending = state === "pending";
 
@@ -20,7 +21,7 @@ export default function SaveButton({ state = "off", onClick, className = "" }) {
 
   return (
     <button
-      type="button"
+      type={type}
       onClick={onClick}
       disabled={isPending}
       aria-busy={isPending}
