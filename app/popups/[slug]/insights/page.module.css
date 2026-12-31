@@ -1,0 +1,19 @@
+/* S03 · 방문 인사이트. 대기시간 비교와 집계 안내를 위아래로 쌓는다 */
+.content {
+  display: flex;
+  /* 위에서 아래로 쌓기 */
+  flex-direction: column;
+  /* 가로 가운데로 */
+  align-items: center;
+  gap: 4px;
+  padding: 44px 0 28px;
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+  .content {
+    gap: 16px;
+    /* 위 · 양옆 · 아래 순서 */
+    padding: 20px 0 26px;
+  }
+}

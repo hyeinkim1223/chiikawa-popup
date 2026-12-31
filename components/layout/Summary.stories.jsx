@@ -1,4 +1,3 @@
-import { fn } from "storybook/test";
 import Summary from "./Summary";
 
 const meta = {
@@ -10,7 +9,7 @@ const meta = {
     period: "12.12–15",
     weekdayCount: 9,
     weekendCount: 6,
-    onCompare: fn(),
+    compare: "/popups/star-market/insights",
   },
 };
 export default meta;

@@ -1,4 +1,3 @@
-import { fn } from "storybook/test";
 import InsightsTitle from "./InsightsTitle";
 
 const meta = {
@@ -9,7 +8,6 @@ const meta = {
     name: "별빛 마켓  서울숲점",
     date: "12월 15일",
     branch: "/popups/star-market",
-    onCopy: fn(),
   },
 };
 export default meta;

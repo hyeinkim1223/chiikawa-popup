@@ -114,6 +114,8 @@ export default async function BranchPage({ params, searchParams }) {
                 period={branch.wait.period}
                 weekdayCount={branch.wait.weekdayCount}
                 weekendCount={branch.wait.weekendCount}
+                // 이 지점의 방문 인사이트 주소. 고른 날짜도 ?date= 로 같이 보낸다
+                compare={`/popups/${slug}/insights?date=${day}`}
               />
             )}
 

@@ -5,3 +5,8 @@ export const MENU = [
   { href: "/me/records", label: "내 기록" },
   { href: "/submit", label: "팝업 등록" },
 ];
+
+// 지금 주소가 이 메뉴에 속하면 true. 지점 화면(/popups/...)은 일정 메뉴에 속한다
+export function isCurrentMenu(href, pathname) {
+  return href === pathname || (href === "/" && pathname.startsWith("/popups/"));
+}

@@ -3,8 +3,8 @@ import Button from "../ui/Button";
 import styles from "./Summary.module.css";
 
 // weekday: 평일 평균 대기 10 (분), weekend: 주말 평균 대기 27.5 (분), period: 모은 기간 "12.12–15"
-// weekdayCount: 평일 기록 9 (건), weekendCount: 주말 기록 6 (건), onCompare: 방문 시간 비교를 누를 때
-export default function Summary({ weekday, weekend, period, weekdayCount, weekendCount, onCompare }) {
+// weekdayCount: 평일 기록 9 (건), weekendCount: 주말 기록 6 (건), compare: 방문 시간 비교 주소
+export default function Summary({ weekday, weekend, period, weekdayCount, weekendCount, compare }) {
   return (
     <section className={styles.summary}>
       <h2 className={styles.title}>지난 방문 대기시간</h2>
@@ -17,7 +17,7 @@ export default function Summary({ weekday, weekend, period, weekdayCount, weeken
         {period}<span className={styles.sep}>·</span>평일 {weekdayCount}건, 주말 {weekendCount}건
       </p>
 
-      <Button className={styles.compare} onClick={onCompare}>방문 시간 비교</Button>
+      <Button className={styles.compare} href={compare}>방문 시간 비교</Button>
     </section>
   );
 }

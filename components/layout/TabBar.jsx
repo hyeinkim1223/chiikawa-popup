@@ -3,7 +3,7 @@
 
 import { usePathname } from "next/navigation";
 import NavItem from "../ui/NavItem";
-import { MENU } from "./menu";
+import { MENU, isCurrentMenu } from "./menu";
 import styles from "./TabBar.module.css";
 
 // 메뉴 주소별 아이콘 선 모양(svg path). 색은 글자색(currentColor)을 따라간다
@@ -23,8 +23,8 @@ export default function TabBar() {
         <NavItem
           key={item.href}
           href={item.href}
-          // 지금 주소가 이 메뉴 주소와 같으면 현재 탭 모양
-          current={item.href === pathname}
+          // 지금 주소가 이 메뉴에 속하면 현재 탭 모양
+          current={isCurrentMenu(item.href, pathname)}
           className={styles.item}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">

@@ -3,7 +3,7 @@
 
 import { usePathname } from "next/navigation";
 import NavItem from "../ui/NavItem";
-import { MENU } from "./menu";
+import { MENU, isCurrentMenu } from "./menu";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -19,8 +19,8 @@ export default function Header() {
           <NavItem
             key={item.href}
             href={item.href}
-            // 지금 주소가 이 메뉴 주소와 같으면 현재 위치 모양
-            current={item.href === pathname}
+            // 지금 주소가 이 메뉴에 속하면 현재 위치 모양
+            current={isCurrentMenu(item.href, pathname)}
             className={styles.item}
           >
             {item.label}
