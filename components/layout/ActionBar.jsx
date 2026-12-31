@@ -4,12 +4,13 @@ import SaveButton from "../ui/SaveButton";
 import styles from "./ActionBar.module.css";
 
 // saveState: 저장 버튼 상태 "off" | "on" | "pending" | "failed"
-// onSave: 저장을 누를 때, onVerify: 구매 인증을 누를 때
-export default function ActionBar({ saveState, onSave, onVerify }) {
+// 저장은 submit 버튼이라 <form> 안에 넣어서 쓴다
+// canVerify: 구매 인증을 보여줄지 (개장 전이면 false), onVerify: 구매 인증을 누를 때
+export default function ActionBar({ saveState, canVerify = true, onVerify }) {
   return (
     <div className={styles.action_bar}>
-      <SaveButton state={saveState} onClick={onSave} className={styles.save} />
-      <Choice onClick={onVerify} className={styles.verify}>구매 인증</Choice>
+      <SaveButton type="submit" state={saveState} className={styles.save} />
+      {canVerify && <Choice onClick={onVerify} className={styles.verify}>구매 인증</Choice>}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import ActionBar from "./ActionBar";
 const meta = {
   title: "layout/ActionBar",
   component: ActionBar,
-  args: { saveState: "off", onSave: fn(), onVerify: fn() },
+  args: { saveState: "off", onVerify: fn() },
 };
 export default meta;
 
@@ -14,4 +14,9 @@ export const Default = {};
 // 저장한 뒤: 버튼 글자가 '저장 해제'
 export const Saved = {
   args: { saveState: "on" },
+};
+
+// 개장 전: 구매 인증을 숨긴다
+export const Upcoming = {
+  args: { canVerify: false },
 };

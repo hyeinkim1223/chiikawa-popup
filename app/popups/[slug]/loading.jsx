@@ -2,7 +2,6 @@
 import Footer from "../../../components/layout/Footer";
 import Header from "../../../components/layout/Header";
 import Skeleton from "../../../components/layout/Skeleton";
-import TabBar from "../../../components/layout/TabBar";
 import styles from "../../page.module.css";
 
 export default function Loading() {
@@ -13,7 +12,6 @@ export default function Loading() {
         <Skeleton />
       </main>
       <Footer />
-      <TabBar />
     </>
   );
 }

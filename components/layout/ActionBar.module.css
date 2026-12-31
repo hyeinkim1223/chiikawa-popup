@@ -23,7 +23,7 @@
 @media (max-width: 767px) {
   .action_bar {
     gap: 12px;
-    width: 390px;
+    width: 100%;
     padding: 12px 20px 0;
     border-top: 2px solid var(--color-line-outline);
     background: var(--color-bg-surface);

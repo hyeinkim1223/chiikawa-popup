@@ -1,11 +1,23 @@
 // S02 · 지점 상세. 폴더 이름이 [slug] 라서 /popups/seoul-forest 와 /popups/busan 이 모두 이 파일로 온다
 import { notFound } from "next/navigation";
+import ActionBar from "../../../components/layout/ActionBar";
 import BranchTitle from "../../../components/layout/BranchTitle";
+import Entry from "../../../components/layout/Entry";
 import Footer from "../../../components/layout/Footer";
 import Header from "../../../components/layout/Header";
-import TabBar from "../../../components/layout/TabBar";
-import SaveButton from "../../../components/ui/SaveButton";
-import { checkDate, formatDate, getBranch, getSlugs, getState } from "../../../lib/popups";
+import Hours from "../../../components/layout/Hours";
+import Poster from "../../../components/layout/Poster";
+import Summary from "../../../components/layout/Summary";
+import {
+  TODAY,
+  checkDate,
+  formatDate,
+  getBranch,
+  getClosedDays,
+  getPeriod,
+  getSlugs,
+  getState,
+} from "../../../lib/popups";
 import { isSavedBranch } from "../../../lib/saved";
 import { savePlace, unsavePlace } from "../../me/saved/actions";
 import styles from "./page.module.css";
@@ -66,16 +78,62 @@ export default async function BranchPage({ params, searchParams }) {
           hours={branch.hours}
           entry={branch.entry}
         />
-        {/* 저장한 지점이면 해제하는 함수, 아니면 저장하는 함수 */}
-        <form action={isSaved ? unsavePlace : savePlace} className={styles.save}>
-          {/* 숨은 칸: 어떤 지점인지 이름표를 같이 보낸다 */}
-          <input type="hidden" name="slug" value={slug} />
-          {/* state: 저장한 지점이면 "on", 아니면 "off" */}
-          <SaveButton type="submit" state={isSaved ? "on" : "off"} />
-        </form>
+
+        <div className={styles.content}>
+          {/* 왼쪽 칸 */}
+          <div className={styles.column}>
+            <Hours
+              // 여는 기간 "2026. 12. 12 – 12. 20"
+              period={getPeriod(branch)}
+              hours={`매일 ${branch.hours}`}
+              // 쉬는 날 "12월 16일 수요일"
+              closedDay={getClosedDays(branch)}
+            />
+            <Poster
+              name="별빛 마켓"
+              // 기획사 "별빛 기획"
+              organizer={branch.organizer}
+              notice={branch.notice}
+            />
+          </div>
+
+          {/* 오른쪽 칸 */}
+          <div className={styles.column}>
+            <Entry
+              entry={branch.entry}
+              // 입장 안내 글
+              guide={branch.guide}
+            />
+
+            {/* 대기시간 기록이 있는 지점에서만 보여준다 */}
+            {branch.wait && (
+              <Summary
+                // 평일 대기시간 10
+                weekday={branch.wait.weekday}
+                weekend={branch.wait.weekend}
+                period={branch.wait.period}
+                weekdayCount={branch.wait.weekdayCount}
+                weekendCount={branch.wait.weekendCount}
+              />
+            )}
+
+            {/* 저장한 지점이면 해제하는 함수, 아니면 저장하는 함수 */}
+            <form action={isSaved ? unsavePlace : savePlace} className={styles.save_bar}>
+              {/* 숨은 칸: 어떤 지점인지 이름표를 같이 보낸다 */}
+              <input type="hidden" name="slug" value={slug} />
+              <ActionBar
+                // 저장한 지점이면 "on", 아니면 "off"
+                saveState={isSaved ? "on" : "off"}
+                // 오늘 아직 문을 안 연 지점이면 구매 인증을 숨긴다
+                canVerify={getState(branch, TODAY) !== "upcoming"}
+              />
+            </form>
+          </div>
+        </div>
       </main>
       <Footer />
-      <TabBar />
+      {/* 모바일에서 아래에 붙어 있는 저장 줄만큼 빈 자리 */}
+      <div className={styles.bar_space} />
     </>
   );
 }
